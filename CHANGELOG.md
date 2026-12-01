@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30 — Remove unlinked Chinese mass-spectrum PDF
+- 删除已无页面链接的旧中文质量谱 PDF（papers/mass_spectrum_cn_v5.pdf，2026-04-30 上传，署名有误且无可复现源文件）。英文版 mass_spectrum_en.pdf 保留。
+
 ## 2026-11-30 — Zenodo corrections for Chinese editions
 - 四篇含中文稿的 Zenodo 记录各发布更正版本，只替换署名已更正的中文 PDF：宇宙学 2026.11.30（10.5281/zenodo.24704766）、重子 V6.1（10.5281/zenodo.24704767）、BC态空间计算机 V37.1（10.5281/zenodo.24704769）、量子力学公理 V20.2（10.5281/zenodo.24704770）。英文 PDF、题名、摘要与关键词不变。
 - 首页与独立论文页同步版本号、引用 DOI 与 citation_doi；首次发布日期不变。
