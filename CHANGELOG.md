@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02 — Mathematics III physics keywords
+- 数学③（Dynamics of the Bost–Connes State Space）Zenodo v2 关键词在原20项后追加13项物理检索词（mathematical physics、quantum dynamics、quantum measurement、open quantum systems、arrow of time、emergent spacetime 等）；仅改记录元数据，DOI与PDF不变。独立论文页关键词同步。
+
 ## 2026-11-30 — Remove unlinked Chinese mass-spectrum PDF
 - 删除已无页面链接的旧中文质量谱 PDF（papers/mass_spectrum_cn_v5.pdf，2026-04-30 上传，署名有误且无可复现源文件）。英文版 mass_spectrum_en.pdf 保留。
 
