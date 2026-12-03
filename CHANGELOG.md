@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 — Paper 18 physics keywords
+- ⑱（The Unification of Formation, Motion, Decay, and Thermalization of Matter）Zenodo v1 关键词在原20项后追加15项物理检索词（quantum dynamics、open quantum systems、Markovian master equations、Gibbs states、quantum decoherence、Little's law、relative entropy 等）；仅改记录元数据，DOI与PDF不变。独立论文页关键词同步。
+
 ## 2026-12-03 — Baryons physics keywords
 - 重子（Baryons and the Bost–Connes System）Zenodo V6.1 关键词在原6项后追加19项物理检索词（hadron physics、nuclear physics、neutron–proton mass difference、nucleon magnetic moments、neutron beta decay、nuclear force、tensor force 等）；仅改记录元数据，DOI与PDF不变。独立论文页关键词同步。
 
