@@ -157,5 +157,43 @@ window.HEROES = [
         4
       ]
     ]
+  },
+  {
+    "id": "felix",
+    "name": "菲利克斯",
+    "roman": "FELIX & BASSO",
+    "seal": "baton",
+    "line": "低音部，看我的手。",
+    "duration": "0:14",
+    "art": "hero.jpg",
+    "face": "face.jpg",
+    "preview": "debut.mp4",
+    "mobile": "mobile.mp4",
+    "focus": "50%",
+    "framing": {"height": 0.76, "shift": 0.24},
+    "scenes": [
+      {"at": 0, "name": "候场", "thumb": "wait.jpg"},
+      {"at": 4.5, "name": "拉弓", "thumb": "draw.jpg"},
+      {"at": 8.96, "name": "合奏", "thumb": "duet.jpg"}
+    ],
+    "files": [
+      {"name": "高清 1080p", "src": "felix.mp4", "size": "25.8 MB", "format": "H.264"},
+      {"name": "超清 4K", "src": "felix-4k.mp4", "size": "50.8 MB", "format": "HEVC"}
+    ],
+    "stills": [
+      {"name": "候场", "src": "hero.jpg"},
+      {"name": "起拍", "src": "cue.jpg"}
+    ],
+    "skills": [],
+    "lines": [],
+    "showTitle": "起拍",
+    "showKind": "待机演出",
+    "audio": "原创配乐",
+    "summary": "菲利克斯理了理衣领，抬手给出第一拍。巴索睁开眼睛，低音从身后响起。",
+    "tag": "菲利克斯与巴索",
+    "bio": [
+      "在维也纳的音乐厅里，菲利克斯有个小习惯。乐团已经准备好了，他偏要多等半拍，看看谁先忍不住。",
+      "每次都是巴索。藏在弓里的数字搭档会轻轻哼一声。少年一笑，转身拉开弓，巴索巨大的身影便在他身后浮现。"
+    ]
   }
 ];

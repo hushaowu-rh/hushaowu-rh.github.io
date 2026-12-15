@@ -7,12 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="./yuegu/face.jpg"><title>月鼓 · 英雄图鉴</title>
-<link rel="stylesheet" href="stage.css?v=2">
-<script defer src="heroes.js?v=2"></script>
-<script defer src="stage.js?v=2"></script>
+<link rel="stylesheet" href="stage.css?v=felix1">
+<script defer src="heroes.js?v=felix1"></script>
+<script defer src="stage.js?v=felix1"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none"><defs>
+<symbol id="baton" viewBox="0 0 56 56"><path d="M5 42Q19 39 25 24Q30 12 48 6Q46 24 30 31Q18 36 14 51M5 42L48 6L14 51M17 18L42 43"/><path fill="currentColor" d="m14 15 7 3-4 4z"/></symbol>
 <symbol id="moon" viewBox="0 0 56 56"><path d="M2 29a26 26 0 0 1 52 0zM3 29l15-13 16 13M21 29l14-10 17 10M8 34h40L28 51zM17 34l11 10 11-10"/><circle cx="29" cy="13" r="4" fill="currentColor" stroke="none"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
@@ -53,6 +54,7 @@
 <button id="overview">展示</button>
 <button id="bio">简介</button>
 <button id="voices"><svg><use href="#wave"/></svg>语音</button>
+<button id="artwork" hidden><svg><use href="#frame"/></svg>原画</button>
 </nav>
 <section id="content">
 <div id="moves">
@@ -60,10 +62,12 @@
 <div class="detail" aria-live="polite">
 <div class="skillTitle"><h2></h2><span id="kind"></span><button id="artBtn"><svg><use href="#frame"/></svg>原画</button></div>
 <p id="desc"></p>
+<div id="scenes" aria-label="跳转至演出片段" hidden></div>
 </div>
 </div>
 <div id="profile" hidden></div>
 <div id="lines" hidden></div>
+<div id="stills" hidden></div>
 </section>
 </div>
 <button id="leave" hidden><svg><use href="#cross"/></svg>退出沉浸</button>
@@ -80,5 +84,5 @@
 <button id="share" hidden>打开分享菜单</button>
 <a id="direct" download>直接下载 MP4</a>
 </dialog>
-<noscript><a href="./yuegu/yuegu.mp4" download>下载月鼓展示视频</a></noscript>
+<noscript><a href="./yuegu/yuegu.mp4" download>下载月鼓展示视频</a> <a href="./felix/felix.mp4" download>下载菲利克斯展示视频</a></noscript>
 </body></html>

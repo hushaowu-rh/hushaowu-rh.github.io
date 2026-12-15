@@ -186,5 +186,22 @@ nav button[aria-pressed=true]:after{width:75%;left:12.5%}
 @media(max-width:370px){#sound span{font-size:12px}.utility{gap:4px}.utility button{padding:0 9px}.brand{gap:6px}#roster{letter-spacing:.06em;font-size:16px}}
 #choices.withClip button:first-child{grid-column:1/-1;flex-direction:row;gap:14px}
 #choices button{font-size:14px}
+#stills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#stills button{flex-direction:column;gap:9px;font-size:14px;letter-spacing:.1em}
+#stills img{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px solid #f5d7a166}
+#skills[hidden]+.detail{margin-top:0}
+#scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+#scenes button{flex-direction:column;gap:7px;letter-spacing:.1em;font-size:14px;color:var(--pale)}
+#scenes img{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px solid #deeaff66}
+#scenes [aria-pressed=true]{color:var(--gold)}
+#scenes [aria-pressed=true] img{border-color:var(--gold);box-shadow:0 0 10px #f5d7a133}
+main[data-hero="felix"] h1{font-size:min(5.75vw,9svh,91px);white-space:nowrap}
+main[data-hero="felix"] .eyebrow{letter-spacing:.22em}
+@media(max-aspect-ratio:11/10){
+ main[data-hero="felix"]{--frame:min(64svh,107vw)}
+ main[data-hero="felix"] h1{font-size:clamp(28px,8.7vw,56px)}
+ main[data-hero="felix"] .eyebrow{letter-spacing:.15em}
+ main[data-hero="felix"] .eyebrow i{width:1.5em}
+}
 @media(max-width:370px){#download{padding:16px}.bar{font-size:20px}#choices button{font-size:13px}}
 @media(max-height:500px){dialog{max-height:92dvh;padding:14px 20px}.bar{margin-bottom:4px;font-size:19px}#choices{margin:8px 0}#choices button{padding:6px 0}#share,#direct{margin-top:8px;height:38px;padding:7px}#hint{font-size:12px!important}}
