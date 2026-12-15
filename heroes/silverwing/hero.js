@@ -8,8 +8,8 @@ window.HEROES.push({
   "duration": "0:14",
   "art": "hero.jpg",
   "face": "face.jpg",
-  "preview": "charge.mp4",
-  "mobile": "mobile.mp4",
+  "preview": "ride3.mp4",
+  "mobile": "ride3-mobile.mp4",
   "focus": "50%",
   "framing": {
     "height": 0.5625,
@@ -31,22 +31,22 @@ window.HEROES.push({
       "thumb": "rush.jpg"
     },
     {
-      "at": 6.12,
+      "at": 5.95,
       "name": "破盾",
-      "thumb": "breach.jpg"
+      "thumb": "ride3-hit.jpg"
     }
   ],
   "files": [
     {
       "name": "高清 1080p",
-      "src": "charge-1080.mp4",
-      "size": "9.1 MB",
+      "src": "ride3.mp4",
+      "size": "11.7 MB",
       "format": "H.264"
     },
     {
       "name": "超清 4K",
-      "src": "charge-4k.mp4",
-      "size": "39 MB",
+      "src": "ride3-4k.mp4",
+      "size": "45.4 MB",
       "format": "HEVC"
     }
   ],
@@ -154,22 +154,23 @@ window.HEROES.push({
       "kind": "终极技能",
       "desc": "人马一同压低重心，从弯道冲出。护盾碎裂，身后留下供队友加速的皇家骑道。",
       "icon": "<path d=\"M7 7l13 5 7 10 7-10 13-5-4 11-7 5 6-1-3 6-8 5-4 14-4-14-8-5-3-6 6 1-7-5ZM27 10l4 5-4 5-4-5zM27 26v12M14 16l8 6m18-6-8 6\"/>",
-      "src": "charge.mp4",
+      "src": "ride3.mp4",
       "art": "full.jpg",
-      "size": "23.0 MB",
+      "size": "11.7 MB",
       "framing": {
         "height": 0.5625,
         "shift": 0.24,
         "focus": 51
       },
-      "mobile": "mobile.mp4",
+      "mobile": "ride3-mobile.mp4",
       "captions": [
         [
           2.1,
           3.36,
           5
         ]
-      ]
+      ],
+      "id": "charge"
     }
   ],
   "lines": [

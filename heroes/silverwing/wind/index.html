@@ -32,7 +32,7 @@ footer{border-top:1px solid #c0cbdb30;padding-top:15px;justify-content:start;gap
 <section><div class="legend"><h1></h1><div class="pair"><button id="newer">新版</button><button id="older">原版</button></div></div><p id="note"></p></section>
 <footer><a id="get" download>下载 1080p</a><a id="four" href="charge4k.mp4" download>下载 4K</a></footer>
 </main>
-<script>window.HEROES=[]</script><script src="../hero.js?v=ride2"></script>
+<script>window.HEROES=[]</script><script src="../hero.js?v=ride3"></script>
 <script>
 const $=s=>document.querySelector(s),v=$('video'),set=(b,val)=>b.setAttribute('aria-pressed',String(val));
 const cues=[
@@ -47,7 +47,7 @@ function speed(value){half=value;v.playbackRate=value ? 0.5 : 1;set($('#rate'),v
 function play(){let seq=id;$('#big').hidden=true;v.play().catch(e=>{if(seq===id&&e.name!=='AbortError')$('#big').hidden=false})}
 function select(j){
  i=j;id++;const [k,name,at,oldTime,txt]=cues[i];const s=h.skills[i];const mini=innerWidth<=820||navigator.connection?.saveData;
- const path=old?'../'+(mini&&s.mobile?s.mobile:s.src):k+(mini?'-mini':'')+'.mp4';
+ const path=old?'../'+(i===4?(mini?'mobile.mp4':'charge.mp4'):(mini&&s.mobile?s.mobile:s.src)):k+(mini?'-mini':'')+'.mp4';
  $('#get').href=old?'../'+(i===4?'charge-1080.mp4':s.src):k+'.mp4';
  $('#four').hidden=i!==4;$('#four').href=old?'../charge-4k.mp4':'charge4k.mp4';
  $('h1').textContent=name;$('#note').textContent=old?s.desc:txt;
