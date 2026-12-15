@@ -23,13 +23,17 @@ footer{border-top:1px solid #c0cbdb30;padding-top:15px;justify-content:start;gap
 @media(max-width:600px){header small{font-size:9px;letter-spacing:.12em;margin-left:6px}.screen{margin:0 -12px}.tools{margin:16px 10px}.tools button{font-size:13px;padding:0 10px}nav button{flex-direction:column;gap:4px;padding:7px 0;font-size:13px}nav svg{width:30px}h1{font-size:24px}.pair button{padding:0 13px}.stage{border-radius:6px}#pos{margin:16px auto 14px;width:95%}}
 @media(max-width:375px){header small{display:none}.tools button{font-size:12px;padding:0 7px}.tools{gap:4px}.pair button{padding:0 10px}}
 @media(orientation:landscape) and (max-height:530px){main{display:grid;grid-template-columns:27% 70%;gap:4px 3%;padding:6px 15px}header{grid-column:1/-1;margin:0}header strong{font-size:19px}.screen{grid-area:2/2/6/3}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:4px}nav button,.tools button,.pair button,footer a{font-size:12px;min-height:32px;padding:0 5px}nav svg{display:none}h1{font-size:18px}p{font-size:12px;margin:6px 0}footer{padding:0}#pos{margin:8px 0}}
+#prev[hidden]{display:none}
+.pair button{font-size:13px;padding:0 11px}.legend{gap:5px;flex-wrap:wrap}h1{font-size:22px}
+@media(max-width:400px){.pair button{padding:0 9px}h1{font-size:20px}}
+@media(max-height:530px) and (orientation:landscape){.pair button{padding:0 6px;font-size:12px}.legend{margin-top:6px}}
 </style>
 <main><header><div><strong>银羽</strong><small>SILVERWING</small></div><a href="../../#silverwing">返回英雄图鉴 ↗</a></header>
 <div class="screen"><div class="stage"><video muted autoplay playsinline loop poster="../hero.jpg"></video><button id="big" hidden>点击播放</button></div>
 <input id="pos" type="range" min="0" max="1000" value="0" aria-label="播放位置">
 <div class="tools"><button id="moment">看关键一拍</button><button id="sound">开启声音</button><button id="toggle">暂停</button><button id="rate">半速</button><button id="wide">全屏</button></div></div>
 <nav aria-label="技能"></nav>
-<section><div class="legend"><h1></h1><div class="pair"><button id="newer">新版</button><button id="older">原版</button></div></div><p id="note"></p></section>
+<section><div class="legend"><h1></h1><div class="pair"><button id="newer">新版</button><button id="prev">上版</button><button id="older">正式版</button></div></div><p id="note"></p></section>
 <footer><a id="get" download>下载 1080p</a><a id="four" href="charge4k.mp4" download>下载 4K</a></footer>
 </main>
 <script>window.HEROES=[]</script><script src="../hero.js?v=ride3"></script>
@@ -41,21 +45,31 @@ const cues=[
 ['vault','飞跃',3.65,3.1,'白马收腿越栏，前蹄先触地，后蹄随即落下。'],
 ['pivot','回马',3.6,2.25,'留意金色蹄痕的弧度。白马压进弯心，银羽借回身之势扫出一弧蓝光。'],
 ['charge','皇家冲锋',5.34,5.34,'飞踏入场，压低重心，出弯破盾。点「看关键一拍」从出弯开始半速重播。']];
-const h=window.HEROES.find(h=>h.id==='silverwing');let i=4,old=false,half=false,id=0;
+const h=window.HEROES.find(h=>h.id==='silverwing');let i=3,old=false,prior=false,half=false,id=0;
 for(const [j,s] of h.skills.entries()){let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 54 54">'+s.icon+'</svg>'+s.name;b.onclick=()=>{history.replaceState(null,'','#'+cues[j][0]);select(j)};$('nav').append(b)}
 function speed(value){half=value;v.playbackRate=value ? 0.5 : 1;set($('#rate'),value);$('#rate').textContent=value?'原速':'半速'}
 function play(){let seq=id;$('#big').hidden=true;v.play().catch(e=>{if(seq===id&&e.name!=='AbortError')$('#big').hidden=false})}
+const current=[
+ [1.72,'马步渐渐放开，蓝光随落蹄传到马颈，银羽顺势俯身。'],
+ [1.1,'第一击向前点破金靶，第二击借转身落向地面，冰蓝碎羽斜向迸开。'],
+ [2.48,'白马收腿过障，前蹄先接住重量，后蹄落下，再踏出下一步。'],
+ [1.36,'白马压低重心，向左折返。借着出弯的速度，银羽一击扫碎整排靶。']
+];
 function select(j){
  i=j;id++;const [k,name,at,oldTime,txt]=cues[i];const s=h.skills[i];const mini=innerWidth<=820||navigator.connection?.saveData;
- const path=old?'../'+(i===4?(mini?'mobile.mp4':'charge.mp4'):(mini&&s.mobile?s.mobile:s.src)):k+(mini?'-mini':'')+'.mp4';
- $('#get').href=old?'../'+(i===4?'charge-1080.mp4':s.src):k+'.mp4';
+ if(i===4)prior=false;
+ $('#prev').hidden=i===4; $('#older').textContent=i===4?'原版':'正式版';
+ const latest=!old&&!prior&&i!==4;
+ const path=latest?'stride/'+k+(mini?'-mini':'')+'.mp4':old?'../'+(i===4?(mini?'mobile.mp4':'charge.mp4'):(mini&&s.mobile?s.mobile:s.src)):k+(mini?'-mini':'')+'.mp4';
+ $('#get').href=latest?'stride/'+k+'.mp4':old?'../'+(i===4?'charge-1080.mp4':s.src):k+'.mp4';
  $('#four').hidden=i!==4;$('#four').href=old?'../charge-4k.mp4':'charge4k.mp4';
- $('h1').textContent=name;$('#note').textContent=old?s.desc:txt;
- set($('#older'),old);set($('#newer'),!old);[...$('nav').children].forEach((b,m)=>set(b,m===j));
+ $('h1').textContent=name;$('#note').textContent=latest?current[i][1]:old?s.desc:txt;
+ set($('#older'),old);set($('#newer'),!old&&!prior);set($('#prev'),prior);[...$('nav').children].forEach((b,m)=>set(b,m===j));
  if(i===4&&!old){$('#get').href+='?v=arc3';$('#four').href+='?v=arc3'}v.src=path+(i===4&&!old?'?v=arc3':'');speed(false);play()
 }
-$('#newer').onclick=()=>{old=false;select(i)};$('#older').onclick=()=>{old=true;select(i)};
-$('#moment').onclick=()=>{v.currentTime=cues[i][old?3:2];speed(true);play()};
+$('#newer').onclick=()=>{old=false;prior=false;select(i)};$('#older').onclick=()=>{old=true;prior=false;select(i)};
+$('#prev').onclick=()=>{old=false;prior=true;select(i)};
+$('#moment').onclick=()=>{v.currentTime=!old&&!prior&&i!==4?current[i][0]:cues[i][old?3:2];speed(true);play()};
 $('#wide').onclick=()=>{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen();else v.controls=true};
 $('#toggle').onclick=()=>v.paused?play():v.pause();$('#rate').onclick=()=>speed(!half);
 $('#sound').onclick=()=>{v.muted=!v.muted;$('#sound').textContent=v.muted?'开启声音':'静音';if(!v.muted)play()};
@@ -63,6 +77,6 @@ v.onpause=v.onplay=()=>$('#toggle').textContent=v.paused?'播放':'暂停';
 v.onloadedmetadata=()=>speed(half);$('#big').onclick=play;
 v.ontimeupdate=()=>{let x=Math.round(v.currentTime/v.duration*1000)||0;$('#pos').value=x;$('#pos').style.background='linear-gradient(to right,#efce8b '+x/10+'%,#60738c66 '+x/10+'%)'};
 $('#pos').oninput=e=>{if(v.duration)v.currentTime=v.duration*e.target.value/1000};
-function route(){const a=cues.findIndex(c=>c[0]===location.hash.slice(1));select(a<0?4:a)}
+function route(){const a=cues.findIndex(c=>c[0]===location.hash.slice(1));select(a<0?3:a)}
 onhashchange=route;route();
 </script></html>
