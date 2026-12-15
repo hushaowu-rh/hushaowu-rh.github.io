@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c172c">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>英雄图鉴</title>
+<link rel="stylesheet" href="./gallery.css">
+<script defer src="./heroes.js"></script>
+<script defer src="./gallery.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="moon" viewBox="0 0 56 56"><path d="M2 29a26 26 0 0 1 52 0zM3 29l15-13 16 13M21 29l14-10 17 10M8 34h40L28 51zM17 34l11 10 11-10"/><circle cx="29" cy="13" r="4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3l15 9-15 9Z"/></symbol>
+</defs></svg>
+<main>
+<section class="stage">
+<img id="art" fetchpriority="high" alt="">
+<header>
+<div class="brand"><svg><use href="#moon"/></svg>英雄图鉴<span>HEROES</span></div>
+<button id="roster" aria-haspopup="dialog"><img id="face" alt="">切换英雄<svg><use href="#chev"/></svg></button>
+</header>
+<div class="intro">
+<div class="eyebrow"><i></i><span id="roman"></span></div>
+<h1></h1>
+<p id="line"></p>
+<div class="actions">
+<button id="play"><svg><use href="#triangle"/></svg>观看展示<span id="time"></span></button>
+<button id="save"><svg><use href="#down"/></svg>保存视频</button>
+</div>
+</div>
+</section>
+<section class="skills">
+<div class="label"><h2>技能原画</h2><span>ABILITIES</span><i></i></div>
+<div class="gallery">
+<div class="copy">
+<div id="skills" aria-label="选择技能"></div>
+<div aria-live="polite"><h3 id="skill"></h3><p id="desc"></p></div>
+</div>
+<button id="detail" aria-label="放大原画"><img id="drawing" alt=""><svg viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></svg></button>
+</div>
+</section>
+</main>
+<dialog id="list"><div class="bar">英雄图鉴<button aria-label="关闭"><svg><use href="#cross"/></svg></button></div><div id="cards"></div></dialog>
+<dialog id="view"><button class="x" aria-label="关闭"><svg><use href="#cross"/></svg></button><video playsinline controls preload="none"></video><img id="full" hidden alt=""></dialog>
+<dialog id="download">
+<div class="bar">保存视频<button aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+<p id="clip"></p>
+<div id="choices"></div>
+<progress hidden></progress>
+<p id="hint" role="status"></p>
+<button id="share" hidden>打开分享菜单</button>
+<a id="direct" download>直接下载 MP4</a>
+</dialog>
+<noscript>请启用 JavaScript，或<a href="./yuegu/yuegu.mp4" download>下载月鼓展示视频</a>。</noscript>
+</body></html>
