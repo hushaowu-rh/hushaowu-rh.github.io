@@ -234,3 +234,49 @@ main[data-hero="felix"] .eyebrow{letter-spacing:.22em}
 }
 @media(max-width:370px){#download{padding:16px}.bar{font-size:20px}#choices button{font-size:13px}}
 @media(max-height:500px){dialog{max-height:92dvh;padding:14px 20px}.bar{margin-bottom:4px;font-size:19px}#choices{margin:8px 0}#choices button{padding:6px 0}#share,#direct{margin-top:8px;height:38px;padding:7px}#hint{font-size:12px!important}}
+
+/* The wider horse-and-rider silhouette needs clear room on both flanks. */
+main[data-hero="silverwing"] nav{justify-content:space-between;gap:4px}
+main[data-hero="silverwing"] nav button{letter-spacing:.07em;min-width:0}
+main[data-hero="silverwing"] .eyebrow{letter-spacing:.24em}
+main[data-hero="silverwing"] #skills{gap:4px}
+main[data-hero="silverwing"] #skills button{font-size:clamp(13px,1.05vw,16px);letter-spacing:.04em}
+main[data-hero="silverwing"] #skills button>div{width:clamp(37px,4.5vw,69px)}
+main[data-hero="silverwing"] #skills button:last-child>div{background:radial-gradient(#703448,#2c1429);border-color:#dfbd88}
+main[data-hero="silverwing"] #stills img{object-fit:cover}
+main[data-hero="silverwing"] #kind{letter-spacing:.02em;white-space:nowrap}
+main[data-hero="silverwing"] #caption{bottom:12%}
+@media(min-aspect-ratio:1101/1000){
+ main[data-hero="silverwing"] .panel{top:15%;width:min(29vw,430px);left:4.7%}
+ main[data-hero="silverwing"] nav{margin:2.5vh 0 2.3vh}
+ main[data-hero="silverwing"] .detail{margin-top:2.1vh}
+ main[data-hero="silverwing"] #scenes{margin-top:1.5vh}
+ main[data-hero="silverwing"] #stills{max-height:41vh;overflow:auto}
+}
+@media(max-aspect-ratio:11/10){
+ main[data-hero="silverwing"]{--frame:min(53svh,90vw)}
+ main[data-hero="silverwing"] #skills button>div{width:clamp(46px,14vw,72px)}
+ main[data-hero="silverwing"] .identity{bottom:calc(100% + 10px)}
+ main[data-hero="silverwing"] #caption{bottom:22%}
+ main[data-hero="silverwing"] #skills{padding:0}
+ main[data-hero="silverwing"] .detail{margin-top:12px}
+ main[data-hero="silverwing"] #scenes{margin-top:10px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero="silverwing"] #scenes{display:none}
+ main[data-hero="silverwing"] #skills button>div{width:clamp(30px,4.65vw,46px)}
+ main[data-hero="silverwing"] #skills button{font-size:12px}
+ main[data-hero="silverwing"] nav{margin:4px 0 9px}
+ main[data-hero="silverwing"] #content{max-height:51svh}
+ main[data-hero="silverwing"] nav svg{display:none}
+ main[data-hero="silverwing"] #artBtn{font-size:12px}
+ main[data-hero="silverwing"] .skillTitle{gap:6px}
+}
+@media(max-aspect-ratio:11/10){
+ main[data-hero="silverwing"]:not(.clean) #film{top:calc(var(--inset,0%) * .57);mask-image:linear-gradient(to bottom,transparent,#000 4% 96%,transparent)}
+ main[data-hero="silverwing"] #caption{bottom:25%}
+ main[data-hero="silverwing"] .identity{bottom:calc(100% + 6px)}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero="silverwing"]:not(.clean) #film{top:max(var(--y),46px);height:min(var(--h),calc(100% - 90px));object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+}

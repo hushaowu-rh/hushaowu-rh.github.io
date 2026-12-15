@@ -114,11 +114,11 @@ document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]'))return;
  if(e.key==='Escape'&&main.classList.contains('clean'))clean(false);
  if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pauseBtn').click()}
- if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key>='1'&&e.key<='4')$('#skills').children[Number(e.key)-1]?.click();
+ if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key>='1'&&Number(e.key)<=hero.skills.length)$('#skills').children[Number(e.key)-1]?.click();
 });
 function tab(n){
  mode=n;
- if(hero.rear){
+ if(hero.rear||hero.deepLinks){
   const view=['','bio','voices','art','rear'][n];
   const fragment='#'+hero.id+(view?'/'+view:'');
   if(location.hash!==fragment)history.replaceState(null,'',fragment);
@@ -134,12 +134,12 @@ function playSkill(i){
  $('h2').textContent=s?.name||hero.showTitle||'英雄登场';
  $('#kind').textContent=s?.kind||hero.showKind||'全身展示';
  $('#desc').textContent=s?.desc||hero.summary;
- $('#artBtn').hidden=!s;
+ $('#artBtn').hidden=!s;$('#artBtn').lastChild.textContent=hero.stillLabel||'原画';
  $('#scenes').hidden=!!s||!hero.scenes?.length;
  main.dataset.action=s?.src.split('.')[0]||'show';
- if(s&&hero.rear)history.replaceState(null,'','#'+hero.id+'/'+main.dataset.action);
+ if(s&&(hero.rear||hero.deepLinks))history.replaceState(null,'','#'+hero.id+'/'+main.dataset.action);
  const lite=window.innerWidth<=700||navigator.connection?.saveData;
- cue(s||{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,
+ cue(s?{...s,src:lite&&s.mobile?s.mobile:s.src}:{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,
   framing:hero.framing,scenes:hero.scenes,zoomAt:hero.framing?undefined:0});
 }
 function playLine(i,fromLink=false){
@@ -226,10 +226,10 @@ function display(){
  });
  const page=hero.redirects?.[view]||view;
  if(hero.rear && page==='rear')return $('#rear').click();
- if(hero.rear && view==='voices')return playLine(0,true);
+ if((hero.rear||hero.deepLinks) && view==='voices')return playLine(0,true);
  playSkill(hero.skills.findIndex(s=>s.src.split('.')[0]===page));
- if(hero.rear && view==='art')tab(3);
- if(hero.rear && view==='bio')tab(1);
+ if((hero.rear||hero.deepLinks) && view==='art')tab(3);
+ if((hero.rear||hero.deepLinks) && view==='bio')tab(1);
 }
 window.addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());display()});
 $('#roster').onclick=()=>{
@@ -255,7 +255,7 @@ function hold(){
 }
 $('#artBtn').onclick=()=>{
  const current=hero.skills[skill];if(!current)return;
- showArt(current.art,current.name+' · 技能原画');
+ showArt(current.art,current.name+' · '+(hero.stillLabel||'技能原画'));
 };
 const share=$('#share'),hint=$('#hint'),direct=$('#direct'),meter=$('progress');
 const fallback='下载后，在 iPhone「文件」里打开视频，点分享，选择「存储视频」。';
