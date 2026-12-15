@@ -162,113 +162,160 @@ window.HEROES = [
     "id": "felix",
     "name": "菲利克斯",
     "roman": "FELIX & BASSO",
-    "seal": "baton",
-    "line": "低音部，看我的手。",
+    "seal": "archer",
+    "line": "你看的是我，还是箭？",
     "duration": "0:14",
     "art": "hero.jpg",
     "face": "face.jpg",
     "preview": "debut.mp4",
     "mobile": "mobile.mp4",
     "focus": "50%",
-    "framing": {"height": 0.76, "shift": 0.24},
+    "framing": {
+      "height": 0.76,
+      "shift": 0.24
+    },
     "scenes": [
-      {"at": 0, "name": "候场", "thumb": "wait.jpg"},
-      {"at": 4.5, "name": "拉弓", "thumb": "draw.jpg"},
-      {"at": 8.96, "name": "合奏", "thumb": "duet.jpg"}
+      {
+        "at": 0,
+        "name": "待机",
+        "thumb": "wait.jpg"
+      },
+      {
+        "at": 4.5,
+        "name": "拉弓",
+        "thumb": "draw.jpg"
+      },
+      {
+        "at": 8.96,
+        "name": "巴索",
+        "thumb": "duet.jpg"
+      }
     ],
     "files": [
-      {"name": "高清 1080p", "src": "felix.mp4", "size": "25.8 MB", "format": "H.264"},
-      {"name": "超清 4K", "src": "felix-4k.mp4", "size": "50.8 MB", "format": "HEVC"}
+      {
+        "name": "高清 1080p",
+        "src": "felix.mp4",
+        "size": "25.8 MB",
+        "format": "H.264"
+      },
+      {
+        "name": "超清 4K",
+        "src": "felix-4k.mp4",
+        "size": "50.8 MB",
+        "format": "HEVC"
+      }
     ],
     "stills": [
-      {"name": "候场", "src": "hero.jpg"},
-      {"name": "起拍", "src": "cue.jpg"}
+      {
+        "name": "待机",
+        "src": "hero.jpg"
+      },
+      {
+        "name": "满弓",
+        "src": "cue.jpg"
+      },
+      {
+        "name": "裂羽",
+        "src": "split.jpg"
+      },
+      {
+        "name": "逐影",
+        "src": "pursuit.jpg"
+      },
+      {
+        "name": "锁域",
+        "src": "tether.jpg"
+      },
+      {
+        "name": "魔临",
+        "src": "basso.jpg"
+      }
     ],
     "skills": [
       {
-        "name": "双音",
-        "kind": "连击",
-        "desc": "菲利克斯挥出金色声弧。半拍后，巴索沿同一路径补上低音，连续命中会加重第二拍。",
-        "icon": "<path d=\"M11 42C15 32 32 33 29 12C38 28 30 40 11 42ZM29 44C40 38 48 26 37 9M12 30L17 17M17 17L23 15\"/><circle cx=\"10\" cy=\"32\" r=\"3\"/>",
-        "art": "chord.jpg",
-        "src": "chord.mp4",
+        "name": "裂羽",
+        "kind": "分裂箭",
+        "desc": "一箭离弓，分成一金两红三道光矢，呈扇形掠过前方。",
+        "icon": "<path d=\"M7 45L24 28M23 29L22 7M22 7L17 14M22 7L27 14M23 29L46 28M46 28L39 23M46 28L39 33M23 29L42 10M33 12L42 10L40 19M7 37L7 45L15 45\"/>",
+        "art": "split.jpg",
+        "src": "split.mp4",
+        "size": "3.5 MB",
         "poster": "hero.jpg",
-        "size": "3.2 MB",
         "framing": {
-          "focus": 50,
-          "height": 0.72,
-          "shift": 0.22
+          "focus": 49,
+          "height": 0.656,
+          "shift": 0.245
         },
         "captions": [
           [
-            1.38,
-            3.4,
+            0.27,
+            3.54,
             1
           ]
         ]
       },
       {
-        "name": "错拍",
-        "kind": "位移",
-        "desc": "向侧面滑步，把上一拍的身影留在原地。残影消散时震出低音，让追上来的对手减速。",
-        "icon": "<path d=\"M6 23H19M4 30H16M9 37H18M20 15L31 27 20 39M30 10L46 27 30 44 35 27Z\"/>",
-        "art": "skip.jpg",
-        "src": "skip.mp4",
-        "poster": "back.jpg",
-        "size": "3.2 MB",
+        "name": "逐影",
+        "kind": "位移箭",
+        "desc": "光箭在前方留下锚点。菲利克斯沿箭迹疾掠，抵达时锚点消散。",
+        "icon": "<path d=\"M8 38Q22 20 37 17M8 45Q27 39 39 23M8 27L15 23M14 18L21 15M40 6L47 15L40 24L33 15Z\"/><path fill=\"currentColor\" d=\"M17 34L29 23L26 30L31 30Z\"/>",
+        "art": "pursuit.jpg",
+        "src": "pursuit.mp4",
+        "size": "5.1 MB",
+        "poster": "shoulder.jpg",
         "framing": {
-          "focus": 50,
-          "height": 0.81,
-          "shift": 0.24
+          "focus": 38,
+          "height": 0.69,
+          "shift": 0.325
         },
         "captions": [
           [
-            1.58,
-            4.01,
+            0.85,
+            3.33,
             2
           ]
         ]
       },
       {
-        "name": "休止",
-        "kind": "控场",
-        "desc": "背后的节拍器亮起，脚下展开休止区。场内对手短暂沉默，红色音柱落尽时恢复。",
-        "icon": "<ellipse cx=\"27\" cy=\"35\" rx=\"21\" ry=\"7\"/><path d=\"M7 33V25M12 30V19M17 28V15M37 28V15M42 30V19M47 33V25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M22 10h3v21h-3zM29 10h3v21h-3z\"/>",
-        "art": "rest.jpg",
-        "src": "rest.mp4",
+        "name": "锁域",
+        "kind": "控场箭",
+        "desc": "一箭落地，三枚光锚连成封锁区。区内的对手减速，触碰边线时会被短暂束缚。",
+        "icon": "<path d=\"M24 13L9 37M13 41H41M45 37L30 13M27 15V30L13 38M27 30L41 38M27 5L32 10L27 15L22 10ZM4 41L9 36L14 41L9 46ZM40 41L45 36L50 41L45 46Z\"/>",
+        "art": "tether.jpg",
+        "src": "tether.mp4",
+        "size": "4.5 MB",
         "poster": "back.jpg",
-        "size": "3.2 MB",
         "framing": {
           "focus": 50,
-          "height": 0.86,
-          "shift": 0.22
+          "height": 0.565,
+          "shift": 0.29
         },
         "captions": [
           [
-            0.89,
-            3.98,
+            1.26,
+            4.8,
             3
           ]
         ]
       },
       {
-        "name": "终曲",
+        "name": "魔临",
         "kind": "终极技能",
-        "desc": "金色第一拍标记范围内的对手。巴索应声现身，以低音重击标记目标，再向外荡开一圈余波。",
-        "icon": "<path d=\"M27 41L11 25Q6 20 7 9Q12 18 22 18L27 11 32 18Q42 18 47 9Q48 20 43 25ZM18 23L24 26M36 23L30 26M27 30V36M8 34Q27 52 46 34M12 42Q27 54 42 42\"/>",
-        "art": "finale.jpg",
-        "src": "finale.mp4",
+        "desc": "菲利克斯射出绯红一箭。巴索从弓中现身，沿箭迹冲过整条通道，击退沿途的对手。",
+        "icon": "<path d=\"M6 6Q7 22 19 22L27 15L35 22Q47 22 48 6Q51 25 41 30L39 38L27 49L15 38L13 30Q3 25 6 6ZM17 28L24 31M37 28L30 31M24 37L27 41L30 37\"/>",
+        "art": "basso.jpg",
+        "src": "basso.mp4",
+        "size": "9.0 MB",
         "poster": "hero.jpg",
-        "size": "8.7 MB",
         "framing": {
-          "focus": 50,
-          "height": 0.66,
-          "shift": 0.24
+          "focus": 48,
+          "height": 0.604,
+          "shift": 0.29
         },
         "captions": [
           [
-            0.86,
-            3.62,
+            3.07,
+            5.29,
             4
           ]
         ]
@@ -288,21 +335,9 @@ window.HEROES = [
         }
       },
       {
-        "name": "双音",
-        "quote": "听，还有第二声。",
-        "src": "line1.mp4",
-        "size": "0.5 MB",
-        "poster": "face.jpg",
-        "framing": {
-          "height": 1.05,
-          "focus": 50,
-          "shift": 0.27
-        }
-      },
-      {
-        "name": "错拍",
-        "quote": "你慢了半拍。",
-        "src": "line2.mp4",
+        "name": "裂羽",
+        "quote": "看仔细了。一箭，三道光。",
+        "src": "archer1.mp4",
         "size": "0.7 MB",
         "poster": "face.jpg",
         "framing": {
@@ -312,10 +347,10 @@ window.HEROES = [
         }
       },
       {
-        "name": "休止",
-        "quote": "嘘。这一小节，休止。",
-        "src": "line3.mp4",
-        "size": "0.9 MB",
+        "name": "逐影",
+        "quote": "箭到哪儿，我就到哪儿。",
+        "src": "archer2.mp4",
+        "size": "0.6 MB",
         "poster": "face.jpg",
         "framing": {
           "height": 1.05,
@@ -324,10 +359,10 @@ window.HEROES = [
         }
       },
       {
-        "name": "终曲",
-        "quote": "巴索，跟上！最后一拍！",
-        "src": "line4.mp4",
-        "size": "1.0 MB",
+        "name": "锁域",
+        "quote": "三点，连成一片。锁定！",
+        "src": "archer3.mp4",
+        "size": "0.7 MB",
         "poster": "face.jpg",
         "framing": {
           "height": 1.05,
@@ -336,10 +371,10 @@ window.HEROES = [
         }
       },
       {
-        "name": "得意",
-        "quote": "刚才的坏主意？当然是他的。",
-        "src": "line5.mp4",
-        "size": "0.8 MB",
+        "name": "魔临",
+        "quote": "巴索，出来吧！",
+        "src": "archer4.mp4",
+        "size": "0.6 MB",
         "poster": "face.jpg",
         "framing": {
           "height": 1.05,
@@ -349,8 +384,20 @@ window.HEROES = [
       },
       {
         "name": "搭档",
-        "quote": "我最喜欢的，是我们合奏的那一刻。",
-        "src": "line6.mp4",
+        "quote": "他的脾气可没我这么好。",
+        "src": "archer5.mp4",
+        "size": "0.8 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "爱好",
+        "quote": "空闲的时候，我喜欢拉小提琴。",
+        "src": "archer6.mp4",
         "size": "0.7 MB",
         "poster": "face.jpg",
         "framing": {
@@ -360,14 +407,14 @@ window.HEROES = [
         }
       }
     ],
-    "showTitle": "起拍",
+    "showTitle": "弓与恶魔",
     "showKind": "待机演出",
     "audio": "原创配乐",
-    "summary": "菲利克斯理了理衣领，抬手给出第一拍。巴索睁开眼睛，低音从身后响起。",
-    "tag": "菲利克斯与巴索",
+    "summary": "菲利克斯理好衣领，转身拉开弓。巴索在他身后睁眼，望向同一个方向。",
+    "tag": "维也纳的弓手",
     "bio": [
-      "在维也纳的音乐厅里，菲利克斯有个小习惯。乐团已经准备好了，他偏要多等半拍，看看谁先忍不住。",
-      "每次都是巴索。藏在弓里的数字搭档会轻轻哼一声。少年一笑，转身拉开弓，巴索巨大的身影便在他身后浮现。"
+      "维也纳的菲利克斯总爱给人留一个破绽。你还看着他刚才站过的地方，他已经追着箭光到了另一头。",
+      "平日里，他喜欢在露台上拉小提琴。巴索嫌他练琴吵，可每次菲利克斯收好琴走回屋里，弓里都会传来一句低低的「再拉一遍」。"
     ],
     "listen": "听他说",
     "rear": {
@@ -380,7 +427,7 @@ window.HEROES = [
         "focus": 31,
         "shift": 0.33
       },
-      "desc": "节拍器藏在肩胛之间，起拍时亮起。弓留在左侧，燕尾顺着步伐分开，前方道路始终可见。",
+      "desc": "背上的红色弓徽在疾行时亮起。弓随左手摆动，燕尾在腰后分开，视线越过右肩就能看清前方。",
       "stills": [
         {
           "name": "背面定妆",
@@ -391,6 +438,12 @@ window.HEROES = [
           "src": "shoulder.jpg"
         }
       ]
+    },
+    "redirects": {
+      "chord": "split",
+      "skip": "pursuit",
+      "rest": "tether",
+      "finale": "basso"
     }
   }
 ];

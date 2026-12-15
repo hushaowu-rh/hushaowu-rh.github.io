@@ -224,9 +224,10 @@ function display(){
   b.innerHTML=glyph('wave');b.append(label,s.quote);
   b.onclick=()=>playLine(i);lines.append(b);
  });
- if(hero.rear && view==='rear')return $('#rear').click();
+ const page=hero.redirects?.[view]||view;
+ if(hero.rear && page==='rear')return $('#rear').click();
  if(hero.rear && view==='voices')return playLine(0,true);
- playSkill(hero.skills.findIndex(s=>s.src.split('.')[0]===view));
+ playSkill(hero.skills.findIndex(s=>s.src.split('.')[0]===page));
  if(hero.rear && view==='art')tab(3);
  if(hero.rear && view==='bio')tab(1);
 }
