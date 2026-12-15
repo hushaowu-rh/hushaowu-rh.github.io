@@ -1,0 +1,254 @@
+'use strict';
+const heroes=window.HEROES, $=s=>document.querySelector(s), el=t=>document.createElement(t);
+const player=$('#film'),viewer=$('#view'),download=$('#download'),main=$('main');
+const path=file=>folder+file;
+const glyph=(id)=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const choose=(collection,i)=>Array.from(collection.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+let hero,folder,version,reader,readyFile,clip,mode,skill=-1,voice=-1,request=0,muted=true,pausedByUser=false,hasStarted=false,resume=false;
+const icon=(id,name)=>$(id+' use').setAttribute('href','#'+name);
+function setSound(off){
+ muted=off; player.muted=muted;
+ icon('#sound',muted?'mute':'on');
+ $('#sound').classList.toggle('audible',!muted);
+ $('#sound span').textContent=muted?'开启声音':'声音已开';
+ $('#sound').setAttribute('aria-label',muted?'开启声音':'静音');
+}
+function transport(){
+ const stop=player.paused||player.ended;
+ const name=stop?'播放':'暂停';
+ icon('#pauseBtn',stop?'triangle':'pause');
+ $('#pauseBtn').title=name;$('#pauseBtn').setAttribute('aria-label',name);
+}
+function start(){
+ const ticket=request;
+ $('#fallback').hidden=true;
+ pausedByUser=false;
+ player.play().catch(err=>{
+  if(request!==ticket||err.name==='AbortError')return;
+  $('#fallback').innerHTML=glyph('triangle')+(player.error?'重试加载':'轻点播放');
+  $('#fallback').hidden=false;transport();
+ });
+}
+function cue(item,loop=true){
+ request++;clip=item;
+ player.loop=loop;player.muted=muted;
+ $('#caption').hidden=true;
+ $('#progress i').style.transform='scaleX(0)';
+ player.poster=path(item.poster||hero.art);
+ player.src=path(item.src);framing();
+ start();
+}
+function subtitle(){
+ const t=player.currentTime;
+ const sentence=clip?.captions?.find(([from,to])=>t>=from&&t<to);
+ const cap=$('#caption');
+ if(sentence){
+  const q=hero.lines[sentence[2]].quote;
+  if(cap.textContent!==q)cap.textContent=q;
+ }
+ cap.hidden=!sentence;
+ $('#progress i').style.transform='scaleX('+(t/player.duration||0)+')';
+}
+// Keep both moving semicircles, the tip of the raised beater and the face visible in portrait.
+const vertical=matchMedia('(max-aspect-ratio:11/10)');
+function framing(){
+ if(!clip)return;
+ const t=player.currentTime;
+ const at=clip.zoomAt===undefined?-1:t+clip.zoomAt;
+ const u=Math.min(1,Math.max(0,Math.min((at-2.6)/1.25,(12.9-at)/1.4)));
+ const pull=u*u*(3-2*u);
+ const screen=$('.screen'),w=screen.clientWidth,h=screen.clientHeight;
+ if(vertical.matches){
+  const min=Math.min(1,w*0.742/h);
+  const base=Math.min(1,w*(clip.framing?.height??1.17)/h);
+  const k=base+(min-base)*pull;
+  player.style.setProperty('--height',(100*k)+'%');
+  player.style.setProperty('--inset',((1-k)*41)+'%');
+  const x=(clip.framing?.focus??parseFloat(hero.focus))-pull*5;
+  player.style.setProperty('--focus',x+'%');
+ }else{
+  const width=Math.min(w,h*16/9);
+  const drift=clip.framing?.shift??(.19*pull);
+  const shift=drift*Math.min(1,1.9*h/w);
+  const bw=(1-shift*.79);
+  const vw=width*bw;
+  player.style.setProperty('--w',vw+'px');
+  player.style.setProperty('--h',(vw*9/16)+'px');
+  player.style.setProperty('--x',(w-width)*.72+shift*w+'px');
+  player.style.setProperty('--y',((h-vw*9/16)/2)+'px');
+ }
+}
+window.addEventListener('resize',framing);
+player.addEventListener('timeupdate',()=>{framing();subtitle()});
+player.addEventListener('loadedmetadata',framing);
+player.addEventListener('seeked',framing);
+
+player.addEventListener('playing',()=>{$('#fallback').hidden=true;transport()});
+player.addEventListener('pause',transport);
+player.addEventListener('error',()=>{if(player.hasAttribute('src')){$('#fallback').hidden=false;$('#fallback').innerHTML=glyph('repeat')+'重试加载'}});
+player.addEventListener('ended',transport);
+$('#fallback').onclick=()=>{if(player.error)player.load();start()};
+$('#pauseBtn').onclick=()=>{
+ if(player.paused||player.ended)start();else{pausedByUser=true;player.pause()}
+};
+$('#replay').onclick=()=>{player.currentTime=0;start()};
+$('#sound').onclick=()=>{
+ setSound(!muted);
+ if(!muted){
+  if(!hasStarted||player.ended)player.currentTime=0;
+  hasStarted=true;start();
+ }
+};
+function clean(state){
+ main.classList.toggle('clean',state);
+ $('#leave').hidden=!state;
+ if(state)$('#leave').focus();else $('#expand').focus({preventScroll:true});
+}
+$('#expand').onclick=()=>clean(true);
+$('#leave').onclick=()=>clean(false);
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'&&main.classList.contains('clean'))clean(false);
+ if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pauseBtn').click()}
+ if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key>='1'&&e.key<='4')$('#skills').children[Number(e.key)-1]?.click();
+});
+function tab(n){
+ mode=n;
+ choose($('nav'),n);
+ ['#moves','#profile','#lines'].forEach((sel,i)=>$(sel).hidden=i!==n);
+ $('#content').scrollTop=0;
+}
+function playSkill(i){
+ if(vertical.matches&&scrollY>65)window.scrollTo({top:0,behavior:'smooth'});
+ tab(0);skill=i;voice=-1;
+ const s=hero.skills[i];choose($('#skills'),i);
+ $('h2').textContent=s?.name||'英雄登场';
+ $('#kind').textContent=s?.kind||'全身展示';
+ $('#desc').textContent=s?.desc||hero.summary;
+ $('#artBtn').hidden=!s;
+ main.dataset.action=s?.src.split('.')[0]||'show';
+ const lite=window.innerWidth<=700||navigator.connection?.saveData;
+ cue(s||{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,zoomAt:0});
+}
+function playLine(i){
+ tab(2);voice=i;
+ setSound(false);hasStarted=true;
+ main.dataset.action='lines';
+ choose($('#lines'),i);
+ const line=hero.lines[i];
+ const row=$('#lines').children[i];
+ const parent=$('#lines');
+ if(row.getBoundingClientRect().bottom>parent.getBoundingClientRect().bottom || row.getBoundingClientRect().top<parent.getBoundingClientRect().top)
+  parent.scrollTop+=row.getBoundingClientRect().top-parent.getBoundingClientRect().top;
+ cue({...line,captions:[[.1,99,i]]},false);
+ if(vertical.matches && scrollY>75)window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#overview').onclick=()=>playSkill(-1);
+$('#bio').onclick=()=>{if(mode!==0||skill!==-1)playSkill(-1);tab(1)};
+$('#voices').onclick=()=>playLine(voice<0?0:voice);
+function display(){
+ hero=heroes.find(h=>h.id===location.hash.slice(1))||heroes[0];
+ folder='./'+hero.id+'/';
+ document.title=hero.name+' · 英雄图鉴';
+ main.style.setProperty('--poster','url("'+path(hero.art)+'")');
+ $('h1').textContent=hero.name;
+ $('#line').textContent=hero.line;$('#roman').textContent=hero.roman;
+ const profile=$('#profile'),skills=$('#skills'),lines=$('#lines');
+ profile.replaceChildren();skills.replaceChildren();lines.replaceChildren();
+ const h=el('h2');h.textContent=hero.tag;profile.append(h);
+ hero.bio.forEach(copy=>{const p=el('p');p.textContent=copy;profile.append(p)});
+ const listen=el('button');listen.innerHTML=glyph('wave')+'听她说';listen.onclick=()=>playLine(hero.lines.length-1);profile.append(listen);
+ hero.skills.forEach((s,i)=>{
+  const b=el('button');
+  b.innerHTML='<div><svg aria-hidden="true" viewBox="0 0 54 54">'+s.icon+'</svg></div>';
+  b.append(s.name);
+  b.onclick=()=>playSkill(i);skills.append(b);
+ });
+ hero.lines.forEach((s,i)=>{
+  const b=el('button'),label=el('small');label.textContent=s.name;
+  b.innerHTML=glyph('wave');b.append(label,s.quote);
+  b.onclick=()=>playLine(i);lines.append(b);
+ });
+ playSkill(-1);
+}
+window.addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());display()});
+$('#roster').onclick=()=>{
+ hold();
+ $('#cards').replaceChildren();
+ heroes.forEach(h=>{
+  const b=el('button'),img=el('img'),tag=el('span');
+  img.src='./'+h.id+'/'+h.face;img.alt='';tag.textContent=h===hero?'当前英雄':h.roman;
+  b.append(img,h.name,tag);
+  b.onclick=()=>{$('#list').close();if(h!==hero)location.hash=h.id};
+  $('#cards').append(b);
+ });
+ $('#list').showModal();
+};
+document.querySelectorAll('dialog').forEach(d=>{
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+ d.addEventListener('close',()=>{if(resume&&!pausedByUser&&player.paused)start();resume=false});
+});
+function hold(){
+ resume=!player.paused;
+ if(resume)player.pause();
+}
+$('#artBtn').onclick=()=>{
+ const current=hero.skills[skill];if(!current)return;
+ hold();$('#full').src=path(current.art);$('#full').alt=current.name+' · 技能原画';viewer.showModal();
+};
+const share=$('#share'),hint=$('#hint'),direct=$('#direct'),meter=$('progress');
+const fallback='下载后，在 iPhone「文件」里打开视频，点分享，选择「存储视频」。';
+function clearFile(){
+ reader?.abort(); reader=null; readyFile=null;
+ meter.hidden=true;share.hidden=true;share.disabled=false;
+}
+let choices=[];
+function select(i){
+ clearFile();version=choices[i];choose($('#choices'),i);
+ direct.href=path(version.src);direct.download=version.src;
+ direct.textContent='下载 MP4 · '+version.size;
+ const file=new File(['test'],'video.mp4',{type:'video/mp4'});
+ if(!navigator.share||!navigator.canShare?.({files:[file]})){hint.textContent=fallback;return}
+ hint.textContent='准备好后点「打开分享菜单」，再选「存储视频」。';
+ share.hidden=false;share.textContent='正在准备视频…';share.disabled=true;
+ const req=new XMLHttpRequest();reader=req;
+ req.open('GET',direct.href);req.responseType='blob';req.timeout=90000;
+ const fail=()=>{if(reader!==req)return;meter.hidden=true;share.hidden=true;hint.textContent=fallback};
+ req.onprogress=e=>{
+  if(reader!==req||!e.lengthComputable)return;
+  meter.hidden=false;meter.value=e.loaded/e.total;
+  share.textContent='正在准备视频 '+Math.round(meter.value*100)+'%';
+ };
+ req.ontimeout=req.onerror=fail;
+ req.onload=()=>{
+  if(reader!==req)return;
+  if(req.status!==200||!req.response.size||/text/.test(req.response.type))return fail();
+  readyFile=new File([req.response],version.src,{type:'video/mp4'});
+  if(!navigator.canShare({files:[readyFile]}))return fail();
+  meter.hidden=true;share.textContent='打开分享菜单';share.disabled=false;
+ };
+ req.send();
+}
+share.onclick=async()=>{
+ if(!readyFile)return;
+ try{await navigator.share({files:[readyFile]})}
+ catch(e){if(e.name!=='AbortError')hint.textContent=fallback}
+};
+download.onclose=clearFile;
+$('#save').onclick=()=>{
+ const current=mode===2?hero.lines[voice]:mode===0&&skill>=0?hero.skills[skill]:null;
+ choices=hero.files.slice();
+ if(current)choices.unshift({name:(mode===2?'台词':'技能')+' · '+current.name,src:current.src,size:current.size,format:'MP4'});
+ $('#clip').textContent=hero.name+' · 中文配音'+(current?'':' · '+hero.duration);
+ $('#choices').classList.toggle('withClip',!!current);
+ $('#choices').replaceChildren();
+ choices.forEach((f,i)=>{
+  const b=el('button'),small=el('small');
+  small.textContent=f.format+' · '+f.size;
+  b.append(current&&i>0?'完整 · '+f.name.split(' ')[1]:f.name,small);b.onclick=()=>{if(version!==f)select(i)};
+  $('#choices').append(b);
+ });
+ hold();download.showModal();select(0);
+};
+display();
