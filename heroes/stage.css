@@ -186,9 +186,38 @@ nav button[aria-pressed=true]:after{width:75%;left:12.5%}
 @media(max-width:370px){#sound span{font-size:12px}.utility{gap:4px}.utility button{padding:0 9px}.brand{gap:6px}#roster{letter-spacing:.06em;font-size:16px}}
 #choices.withClip button:first-child{grid-column:1/-1;flex-direction:row;gap:14px}
 #choices button{font-size:14px}
-#stills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#stills button{flex-direction:column;gap:9px;font-size:14px;letter-spacing:.1em}
-#stills img{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px solid #f5d7a166}
+#stills,#rearStills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+:is(#stills,#rearStills) button{flex-direction:column;gap:7px;font-size:14px;letter-spacing:.1em}
+:is(#stills,#rearStills) img{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px solid #f5d7a166}
+#rearStills{margin-top:18px}
+#rearPanel p{margin-top:8px;font-size:15px;line-height:1.75;color:var(--pale)}
+#rearPanel span{font-size:12px;letter-spacing:.12em;color:var(--gold)}
+main[data-hero="felix"] nav{justify-content:space-between;gap:4px}
+main[data-hero="felix"] nav button{min-width:0;letter-spacing:.08em;white-space:nowrap}
+main[data-hero="felix"] nav svg{display:none}
+main[data-hero="felix"] #lines button{gap:8px;font-size:15px}
+main[data-hero="felix"] #lines small{flex-shrink:0}
+@media(min-aspect-ratio:1101/1000){
+ main[data-hero="felix"] .panel{top:clamp(76px,15svh,23vh)}
+ main[data-hero="felix"] nav{margin:clamp(9px,2.8svh,32px) 0 2.3svh}
+ main[data-hero="felix"] #content{max-height:47svh;overflow-y:auto;scrollbar-width:thin;padding:4px 0}
+ main[data-hero="felix"] #scenes{margin-top:1.8svh}
+ main[data-hero="felix"] .detail{margin-top:2.1svh}
+ main[data-hero="felix"] #lines{max-height:44svh}
+ main[data-hero="felix"] #stills{gap:12px}
+}
+@media(min-aspect-ratio:1101/1000) and (max-height:610px){
+ main[data-hero="felix"] .panel{top:15svh}
+ main[data-hero="felix"] nav{margin:4px 0 8px}
+ main[data-hero="felix"] #content{max-height:49svh}
+ main[data-hero="felix"] #scenes{display:none}
+ main[data-hero="felix"] .detail{margin-top:5px}
+}
+@media(max-aspect-ratio:11/10){
+ main[data-hero="felix"] #caption{bottom:21%;font-size:13px;padding:5px 12px}
+ main[data-hero="felix"] #lines{max-height:none;overflow:visible;mask-image:none}
+ main[data-hero="felix"] .detail{margin-top:12px}
+}
 #skills[hidden]+.detail{margin-top:0}
 #scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 #scenes button{flex-direction:column;gap:7px;letter-spacing:.1em;font-size:14px;color:var(--pale)}

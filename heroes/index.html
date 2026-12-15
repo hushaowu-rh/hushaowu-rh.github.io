@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="./yuegu/face.jpg"><title>月鼓 · 英雄图鉴</title>
-<link rel="stylesheet" href="stage.css?v=felix1">
-<script defer src="heroes.js?v=felix1"></script>
-<script defer src="stage.js?v=felix1"></script>
+<link rel="stylesheet" href="stage.css?v=duet1">
+<script defer src="heroes.js?v=duet1"></script>
+<script defer src="stage.js?v=duet1"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none"><defs>
@@ -55,6 +55,7 @@
 <button id="bio">简介</button>
 <button id="voices"><svg><use href="#wave"/></svg>语音</button>
 <button id="artwork" hidden><svg><use href="#frame"/></svg>原画</button>
+<button id="rear" hidden>背视</button>
 </nav>
 <section id="content">
 <div id="moves">
@@ -68,6 +69,11 @@
 <div id="profile" hidden></div>
 <div id="lines" hidden></div>
 <div id="stills" hidden></div>
+<div id="rearPanel" hidden>
+ <div class="skillTitle"><h2>越肩跟拍</h2><span>第三人称</span></div>
+ <p></p>
+ <div id="rearStills"></div>
+</div>
 </section>
 </div>
 <button id="leave" hidden><svg><use href="#cross"/></svg>退出沉浸</button>

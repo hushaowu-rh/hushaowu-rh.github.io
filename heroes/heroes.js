@@ -184,8 +184,182 @@ window.HEROES = [
       {"name": "候场", "src": "hero.jpg"},
       {"name": "起拍", "src": "cue.jpg"}
     ],
-    "skills": [],
-    "lines": [],
+    "skills": [
+      {
+        "name": "双音",
+        "kind": "连击",
+        "desc": "菲利克斯挥出金色声弧。半拍后，巴索沿同一路径补上低音，连续命中会加重第二拍。",
+        "icon": "<path d=\"M11 42C15 32 32 33 29 12C38 28 30 40 11 42ZM29 44C40 38 48 26 37 9M12 30L17 17M17 17L23 15\"/><circle cx=\"10\" cy=\"32\" r=\"3\"/>",
+        "art": "chord.jpg",
+        "src": "chord.mp4",
+        "poster": "hero.jpg",
+        "size": "3.2 MB",
+        "framing": {
+          "focus": 50,
+          "height": 0.72,
+          "shift": 0.22
+        },
+        "captions": [
+          [
+            1.38,
+            3.4,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "错拍",
+        "kind": "位移",
+        "desc": "向侧面滑步，把上一拍的身影留在原地。残影消散时震出低音，让追上来的对手减速。",
+        "icon": "<path d=\"M6 23H19M4 30H16M9 37H18M20 15L31 27 20 39M30 10L46 27 30 44 35 27Z\"/>",
+        "art": "skip.jpg",
+        "src": "skip.mp4",
+        "poster": "back.jpg",
+        "size": "3.2 MB",
+        "framing": {
+          "focus": 50,
+          "height": 0.81,
+          "shift": 0.24
+        },
+        "captions": [
+          [
+            1.58,
+            4.01,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "休止",
+        "kind": "控场",
+        "desc": "背后的节拍器亮起，脚下展开休止区。场内对手短暂沉默，红色音柱落尽时恢复。",
+        "icon": "<ellipse cx=\"27\" cy=\"35\" rx=\"21\" ry=\"7\"/><path d=\"M7 33V25M12 30V19M17 28V15M37 28V15M42 30V19M47 33V25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M22 10h3v21h-3zM29 10h3v21h-3z\"/>",
+        "art": "rest.jpg",
+        "src": "rest.mp4",
+        "poster": "back.jpg",
+        "size": "3.2 MB",
+        "framing": {
+          "focus": 50,
+          "height": 0.86,
+          "shift": 0.22
+        },
+        "captions": [
+          [
+            0.89,
+            3.98,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "终曲",
+        "kind": "终极技能",
+        "desc": "金色第一拍标记范围内的对手。巴索应声现身，以低音重击标记目标，再向外荡开一圈余波。",
+        "icon": "<path d=\"M27 41L11 25Q6 20 7 9Q12 18 22 18L27 11 32 18Q42 18 47 9Q48 20 43 25ZM18 23L24 26M36 23L30 26M27 30V36M8 34Q27 52 46 34M12 42Q27 54 42 42\"/>",
+        "art": "finale.jpg",
+        "src": "finale.mp4",
+        "poster": "hero.jpg",
+        "size": "8.7 MB",
+        "framing": {
+          "focus": 50,
+          "height": 0.66,
+          "shift": 0.24
+        },
+        "captions": [
+          [
+            0.86,
+            3.62,
+            4
+          ]
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "name": "登场",
+        "quote": "我叫菲利克斯。",
+        "src": "line0.mp4",
+        "size": "0.4 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "双音",
+        "quote": "听，还有第二声。",
+        "src": "line1.mp4",
+        "size": "0.5 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "错拍",
+        "quote": "你慢了半拍。",
+        "src": "line2.mp4",
+        "size": "0.7 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "休止",
+        "quote": "嘘。这一小节，休止。",
+        "src": "line3.mp4",
+        "size": "0.9 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "终曲",
+        "quote": "巴索，跟上！最后一拍！",
+        "src": "line4.mp4",
+        "size": "1.0 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "得意",
+        "quote": "刚才的坏主意？当然是他的。",
+        "src": "line5.mp4",
+        "size": "0.8 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      },
+      {
+        "name": "搭档",
+        "quote": "我最喜欢的，是我们合奏的那一刻。",
+        "src": "line6.mp4",
+        "size": "0.7 MB",
+        "poster": "face.jpg",
+        "framing": {
+          "height": 1.05,
+          "focus": 50,
+          "shift": 0.27
+        }
+      }
+    ],
     "showTitle": "起拍",
     "showKind": "待机演出",
     "audio": "原创配乐",
@@ -194,6 +368,29 @@ window.HEROES = [
     "bio": [
       "在维也纳的音乐厅里，菲利克斯有个小习惯。乐团已经准备好了，他偏要多等半拍，看看谁先忍不住。",
       "每次都是巴索。藏在弓里的数字搭档会轻轻哼一声。少年一笑，转身拉开弓，巴索巨大的身影便在他身后浮现。"
-    ]
+    ],
+    "listen": "听他说",
+    "rear": {
+      "name": "越肩跟拍",
+      "src": "shoulder.mp4",
+      "poster": "shoulder.jpg",
+      "size": "6.3 MB",
+      "framing": {
+        "height": 0.64,
+        "focus": 31,
+        "shift": 0.33
+      },
+      "desc": "节拍器藏在肩胛之间，起拍时亮起。弓留在左侧，燕尾顺着步伐分开，前方道路始终可见。",
+      "stills": [
+        {
+          "name": "背面定妆",
+          "src": "back.jpg"
+        },
+        {
+          "name": "越肩视角",
+          "src": "shoulder.jpg"
+        }
+      ]
+    }
   }
 ];
