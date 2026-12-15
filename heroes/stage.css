@@ -280,3 +280,50 @@ main[data-hero="silverwing"] #caption{bottom:12%}
 @media(orientation:landscape) and (max-height:610px){
  main[data-hero="silverwing"]:not(.clean) #film{top:max(var(--y),46px);height:min(var(--h),calc(100% - 90px));object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
 }
+
+/* Keep the full lane in view: show both the archer and the result of the shot. */
+#angles{display:flex;align-items:center;gap:4px;border:1px solid #c0daff32;border-radius:12px;background:#06112773;padding:3px;margin-top:18px}
+#angles button{flex:1;min-height:40px;border-radius:9px;font-size:clamp(12px,1vw,15px);color:var(--pale);white-space:nowrap;gap:3px}
+#angles button[aria-pressed=true],#field[hidden]~#reel{background:linear-gradient(115deg,#fee2ad23,#ecc2870a);color:var(--gold);box-shadow:inset 0 0 0 1px #fbcc8538}
+#angles svg{width:1em}
+#transport #speed{font:600 13px/1 system-ui;font-variant-numeric:tabular-nums}
+#transport #speed[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+main.field-view:not(.clean) #film{object-fit:contain;object-position:center;mask-image:none;aspect-ratio:16/9;height:auto;bottom:auto;right:auto}
+@media(min-aspect-ratio:1101/1000){
+ main.field-view:not(.clean) #film{width:min(65vw,calc((100svh - 144px)*16/9));top:50%;left:66%;transform:translate(-50%,-50%);border-radius:12px;box-shadow:0 15px 52px #03091647}
+ main.field-view .shade{background:linear-gradient(90deg,#071331ed,#0a1b37c4 24%,transparent 34%),linear-gradient(0deg,#060d25c2,transparent 12% 87%,#09122b88)}
+ main.field-view .mist{filter:blur(42px) brightness(.47)}
+ main.field-view:not(.clean) #caption{left:66%;bottom:10%}
+ main[data-hero=felix] .panel{top:clamp(74px,13svh,150px)}
+ main[data-hero=felix] #content{max-height:52svh}
+ main[data-hero=felix] #angles{margin-top:1.7svh}
+ main[data-hero=felix] #scenes{margin-top:1.4svh}
+ main[data-hero=felix] nav{margin:2.1svh 0 1.8svh}
+}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=felix].field-view:not(.clean){--frame:calc(56.25vw + 125px)}
+ main.field-view:not(.clean) #film{top:8px;width:100%;left:0}
+ main.field-view:not(.clean) .shade{background:none}
+ main[data-hero=felix].field-view:not(.clean) #caption{bottom:88px;font-size:13px;white-space:nowrap}
+ main[data-hero=felix] #angles{margin-top:13px}
+ main[data-hero=felix] #angles button{font-size:14px}
+ main[data-hero=felix] #transport{gap:5px}
+ main[data-hero=felix] #transport button{width:35px;height:35px}
+ main[data-hero=felix].clean #caption{bottom:calc(50% - 28.125vw + 8px)}
+}
+@media(max-width:360px){
+ main[data-hero=felix] #transport button{width:31px;height:31px}
+ main[data-hero=felix] #transport{gap:4px}
+ main[data-hero=felix] .eyebrow{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero=felix] .panel{top:15svh}
+ main[data-hero=felix] nav{margin:4px 0 6px}
+ main[data-hero=felix] #content{max-height:52svh}
+ main[data-hero=felix] #angles{padding:1px;gap:1px;margin-top:6px}
+ main[data-hero=felix] #angles button{font-size:11px;min-height:32px}
+ main[data-hero=felix] #angles svg{display:none}
+ main[data-hero=felix] .detail{margin-top:4px}
+ main.field-view:not(.clean) #film{width:min(64vw,calc((100svh - 100px)*16/9));left:67%}
+ main.field-view:not(.clean) #caption{left:67%;bottom:15%;font-size:13px}
+}

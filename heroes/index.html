@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="./yuegu/face.jpg"><title>月鼓 · 英雄图鉴</title>
-<link rel="stylesheet" href="stage.css?v=ride2">
-<script defer src="heroes.js?v=archer1"></script>
+<link rel="stylesheet" href="stage.css?v=field1">
+<script defer src="heroes.js?v=field1"></script>
 <script defer src="silverwing/hero.js?v=ride2"></script>
-<script defer src="stage.js?v=ride2"></script>
+<script defer src="stage.js?v=field1"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="display:none"><defs>
@@ -37,6 +37,7 @@
 <div id="caption" hidden></div>
 <button id="fallback" hidden><svg><use href="#triangle"/></svg>轻点播放</button>
 <div id="transport">
+<button id="speed" hidden aria-label="半速观看" aria-pressed="false">1×</button>
 <button id="pauseBtn" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
 <button id="replay" title="重播" aria-label="重播"><svg><use href="#repeat"/></svg></button>
 <button id="expand" title="沉浸观看" aria-label="沉浸观看"><svg><use href="#focus"/></svg></button>
@@ -62,6 +63,11 @@
 <section id="content">
 <div id="moves">
 <div id="skills" aria-label="技能演示"></div>
+<div id="angles" role="group" aria-label="技能播放方式" hidden>
+<button id="field">越肩视角</button>
+<button id="closeup">技能特写</button>
+<button id="reel"><svg aria-hidden="true"><use href="#triangle"/></svg>四技连播</button>
+</div>
 <div class="detail" aria-live="polite">
 <div class="skillTitle"><h2></h2><span id="kind"></span><button id="artBtn"><svg><use href="#frame"/></svg>原画</button></div>
 <p id="desc"></p>

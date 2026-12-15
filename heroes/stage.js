@@ -5,6 +5,7 @@ const path=file=>folder+file;
 const glyph=(id)=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const choose=(collection,i)=>Array.from(collection.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
 let hero,folder,version,reader,readyFile,clip,mode,skill=-1,voice=-1,request=0,muted=true,pausedByUser=false,hasStarted=false,resume=false;
+let angle='field', halfSpeed=false;
 const icon=(id,name)=>$(id+' use').setAttribute('href','#'+name);
 function setSound(off){
  muted=off; player.muted=muted;
@@ -31,15 +32,32 @@ function start(){
 }
 function cue(item,loop=true){
  request++;clip=item;
+ const fieldView=!!item.fieldView;
+ main.classList.toggle('field-view',fieldView);
+ $('#speed').hidden=!hero.reel||mode!==0||skill<0;
+ const label=item.name||hero.skills[skill]?.name||'英雄演出';
+ player.setAttribute('aria-label',hero.name+' · '+label+(fieldView&&!item.chapters?' · 越肩视角':''));
  player.loop=loop;player.muted=muted;
  $('#caption').hidden=true;
  $('#progress i').style.transform='scaleX(0)';
  player.poster=path(item.poster||hero.art);
- player.src=path(item.src);framing();
+ player.src=path(item.src);setRate();framing();
  start();
 }
+function setRate(){
+ const slow=halfSpeed&&!$('#speed').hidden;
+ player.playbackRate=slow ? 0.5 : 1;
+ $('#speed').textContent=slow?'½×':'1×';
+ $('#speed').setAttribute('aria-pressed',String(slow));
+ $('#speed').setAttribute('aria-label',slow?'恢复正常速度':'半速观看');
+}
+$('#speed').onclick=()=>{halfSpeed=!halfSpeed;setRate()};
 function subtitle(){
  const t=player.currentTime;
+ if(clip?.chapters){
+  const i=Math.max(0,clip.chapters.filter(at=>at<=t).length-1);
+  if(i!==skill)describeSkill(i);
+ }
  if(clip?.scenes){
   const i=clip.scenes.filter(s=>t>=s.at).length-1;
   if(i!==clip.scene){choose($('#scenes'),i);clip.scene=i}
@@ -57,6 +75,7 @@ function subtitle(){
 const vertical=matchMedia('(max-aspect-ratio:11/10)');
 function framing(){
  if(!clip)return;
+ if(clip.fieldView)return;
  const t=player.currentTime;
  const at=clip.zoomAt===undefined?-1:t+clip.zoomAt;
  const u=Math.min(1,Math.max(0,Math.min((at-2.6)/1.25,(12.9-at)/1.4)));
@@ -84,7 +103,7 @@ function framing(){
 }
 window.addEventListener('resize',framing);
 player.addEventListener('timeupdate',()=>{framing();subtitle()});
-player.addEventListener('loadedmetadata',framing);
+player.addEventListener('loadedmetadata',()=>{framing();setRate()});
 player.addEventListener('seeked',framing);
 
 player.addEventListener('playing',()=>{$('#fallback').hidden=true;transport()});
@@ -99,12 +118,13 @@ $('#replay').onclick=()=>{player.currentTime=0;start()};
 $('#sound').onclick=()=>{
  setSound(!muted);
  if(!muted){
-  if(!hasStarted||player.ended)player.currentTime=0;
+  if((!hasStarted&&!clip.chapters)||player.ended)player.currentTime=0;
   hasStarted=true;start();
  }
 };
 function clean(state){
  main.classList.toggle('clean',state);
+ framing();
  $('#leave').hidden=!state;
  if(state)$('#leave').focus();else $('#expand').focus({preventScroll:true});
 }
@@ -127,21 +147,40 @@ function tab(n){
  ['#moves','#profile','#lines','#stills','#rearPanel'].forEach((sel,i)=>$(sel).hidden=i!==n);
  $('#content').scrollTop=0;
 }
-function playSkill(i){
- if(vertical.matches&&scrollY>65)window.scrollTo({top:0,behavior:'smooth'});
- tab(0);skill=i;voice=-1;
+function describeSkill(i){
+ skill=i;
  const s=hero.skills[i];choose($('#skills'),i);
+ const shot=angle==='field'&&s?.field;
  $('h2').textContent=s?.name||hero.showTitle||'英雄登场';
  $('#kind').textContent=s?.kind||hero.showKind||'全身展示';
- $('#desc').textContent=s?.desc||hero.summary;
- $('#artBtn').hidden=!s;$('#artBtn').lastChild.textContent=hero.stillLabel||'原画';
+ $('#desc').textContent=shot?.desc||s?.desc||hero.summary;
+ $('#artBtn').hidden=!s;
+ $('#artBtn').lastChild.textContent=shot?'画面':hero.stillLabel||'原画';
+ $('#artBtn').setAttribute('aria-label',shot?'越肩画面':hero.stillLabel||'技能原画');
  $('#scenes').hidden=!!s||!hero.scenes?.length;
  main.dataset.action=s?.src.split('.')[0]||'show';
- if(s&&(hero.rear||hero.deepLinks))history.replaceState(null,'','#'+hero.id+'/'+main.dataset.action);
+}
+function playSkill(i,all=false){
+ if(vertical.matches&&scrollY>65)window.scrollTo({top:0,behavior:'smooth'});
+ tab(0);voice=-1;
+ describeSkill(i);
+ const s=hero.skills[i];
+ const field=s?.field&&angle==='field';
+ const item=all?hero.reel:field?s.field:s;
+ $('#angles').hidden=!hero.reel;
+ $('#field').hidden=$('#closeup').hidden=!s?.field;
+ choose($('#angles'),all?2:!s?-1:field?0:1);
+ if(s&&(hero.rear||hero.deepLinks)){
+  const slug=all?'reel':main.dataset.action+(s.field&&!field?'/show':'');
+  history.replaceState(null,'','#'+hero.id+'/'+slug);
+ }
  const lite=window.innerWidth<=700||navigator.connection?.saveData;
- cue(s?{...s,src:lite&&s.mobile?s.mobile:s.src}:{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,
+ cue(item?{...item,src:lite&&item.mobile?item.mobile:item.src}:{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,
   framing:hero.framing,scenes:hero.scenes,zoomAt:hero.framing?undefined:0});
 }
+$('#field').onclick=()=>{angle='field';playSkill(skill)};
+$('#closeup').onclick=()=>{angle='show';playSkill(skill)};
+$('#reel').onclick=()=>{angle='field';playSkill(0,true)};
 function playLine(i,fromLink=false){
  tab(2);voice=i;
  if(!fromLink){setSound(false);hasStarted=true}
@@ -177,7 +216,8 @@ function drawStills(target,items=[]){
  }
 }
 function display(){
- const [id,view]=location.hash.slice(1).split('/');
+ const [id,view,perspective]=location.hash.slice(1).split('/');
+ angle=perspective==='show'?'show':'field';halfSpeed=false;
  hero=heroes.find(h=>h.id===id)||heroes[0];
  folder='./'+hero.id+'/';
  main.dataset.hero=hero.id;
@@ -217,7 +257,12 @@ function display(){
   b.setAttribute('aria-label',s.name);
   b.innerHTML='<div><svg aria-hidden="true" viewBox="0 0 54 54">'+s.icon+'</svg></div>';
   b.append(s.name);
-  b.onclick=()=>playSkill(i);skills.append(b);
+  b.onclick=()=>{
+   if(mode===0&&clip?.chapters){
+    player.currentTime=clip.chapters[i];describeSkill(i);start();
+   }else playSkill(i);
+  };
+  skills.append(b);
  });
  hero.lines.forEach((s,i)=>{
   const b=el('button'),label=el('small');label.textContent=s.name;
@@ -225,6 +270,7 @@ function display(){
   b.onclick=()=>playLine(i);lines.append(b);
  });
  const page=hero.redirects?.[view]||view;
+ if(hero.reel&&page==='reel')return playSkill(0,true);
  if(hero.rear && page==='rear')return $('#rear').click();
  if((hero.rear||hero.deepLinks) && view==='voices')return playLine(0,true);
  playSkill(hero.skills.findIndex(s=>s.src.split('.')[0]===page));
@@ -255,6 +301,7 @@ function hold(){
 }
 $('#artBtn').onclick=()=>{
  const current=hero.skills[skill];if(!current)return;
+ if(clip.fieldView)return showArt(current.field.art,current.name+' · 越肩画面');
  showArt(current.art,current.name+' · '+(hero.stillLabel||'技能原画'));
 };
 const share=$('#share'),hint=$('#hint'),direct=$('#direct'),meter=$('progress');
@@ -297,16 +344,25 @@ share.onclick=async()=>{
 };
 download.onclose=clearFile;
 $('#save').onclick=()=>{
- const current=mode===4?hero.rear:mode===2?hero.lines[voice]:mode===0&&skill>=0?hero.skills[skill]:null;
- choices=hero.files.slice();
- if(current)choices.unshift({name:(mode===4?'背视':mode===2?'台词':'技能')+' · '+current.name,src:current.src,size:current.size,format:'MP4'});
+ let current=null;
+ if(mode===4)current=hero.rear;
+ if(mode===2)current=hero.lines[voice];
+ if(mode===0&&skill>=0)current=clip.fieldView?clip:hero.skills[skill];
+ const collection=current?.fieldView?hero.reel:hero;
+ choices=collection.files.slice();
+ const single=current&&!current.files;
+ if(single){
+  const label=mode===4?'背视':mode===2?'台词':current.fieldView?'越肩':'技能';
+  choices.unshift({name:label+' · '+current.name,src:current.src,size:current.size,format:'MP4'});
+ }
  $('#clip').textContent=hero.name+' · '+(current?current.name:(hero.audio||'中文配音')+' · '+hero.duration);
- $('#choices').classList.toggle('withClip',!!current);
+ $('#choices').classList.toggle('withClip',!!single);
  $('#choices').replaceChildren();
  choices.forEach((f,i)=>{
   const b=el('button'),small=el('small');
   small.textContent=f.format+' · '+f.size;
-  b.append(current&&i>0?'完整 · '+f.name.split(' ')[1]:f.name,small);b.onclick=()=>{if(version!==f)select(i)};
+  const prefix=current?.fieldView?'连播':'完整';
+  b.append(single&&i>0?prefix+' · '+f.name.split(' ')[1]:f.name,small);b.onclick=()=>{if(version!==f)select(i)};
   $('#choices').append(b);
  });
  hold();download.showModal();select(0);

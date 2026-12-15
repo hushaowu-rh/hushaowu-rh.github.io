@@ -252,7 +252,23 @@ window.HEROES = [
             3.54,
             1
           ]
-        ]
+        ],
+        "field": {
+          "src": "split-field.mp4",
+          "size": "6.1 MB",
+          "name": "裂羽",
+          "poster": "practice.jpg",
+          "art": "triple.jpg",
+          "desc": "一箭分出三道光矢，分别命中前方的三枚晶体。",
+          "fieldView": true,
+          "captions": [
+            [
+              0.23,
+              3.42,
+              1
+            ]
+          ]
+        }
       },
       {
         "name": "逐影",
@@ -274,7 +290,23 @@ window.HEROES = [
             3.33,
             2
           ]
-        ]
+        ],
+        "field": {
+          "src": "pursuit-field.mp4",
+          "size": "7.0 MB",
+          "name": "逐影",
+          "poster": "shoulder.jpg",
+          "art": "roof.jpg",
+          "desc": "红箭留下锚点。菲利克斯沿箭迹越过拱门，落在高处的露台上。",
+          "fieldView": true,
+          "captions": [
+            [
+              0.81,
+              3.18,
+              2
+            ]
+          ]
+        }
       },
       {
         "name": "锁域",
@@ -296,7 +328,23 @@ window.HEROES = [
             4.8,
             3
           ]
-        ]
+        ],
+        "field": {
+          "src": "tether-field.mp4",
+          "size": "7.1 MB",
+          "name": "锁域",
+          "poster": "practice.jpg",
+          "art": "lock.jpg",
+          "desc": "落点展开三角封锁区。越过红线的目标会被短暂缚住。",
+          "fieldView": true,
+          "captions": [
+            [
+              1.09,
+              4.71,
+              3
+            ]
+          ]
+        }
       },
       {
         "name": "魔临",
@@ -318,7 +366,23 @@ window.HEROES = [
             5.29,
             4
           ]
-        ]
+        ],
+        "field": {
+          "src": "basso-field.mp4",
+          "size": "9.8 MB",
+          "name": "魔临",
+          "poster": "practice.jpg",
+          "art": "gate.jpg",
+          "desc": "巴索从弓中现身，沿箭迹冲过长廊，将途中的目标击退。",
+          "fieldView": true,
+          "captions": [
+            [
+              1.97,
+              4.29,
+              4
+            ]
+          ]
+        }
       }
     ],
     "lines": [
@@ -410,7 +474,7 @@ window.HEROES = [
     "showTitle": "弓与恶魔",
     "showKind": "待机演出",
     "audio": "原创配乐",
-    "summary": "菲利克斯理好衣领，转身拉开弓。巴索在他身后睁眼，望向同一个方向。",
+    "summary": "菲利克斯理好衣领，转身拉开弓。巴索在他身后睁眼。",
     "tag": "维也纳的弓手",
     "bio": [
       "维也纳的菲利克斯总爱给人留一个破绽。你还看着他刚才站过的地方，他已经追着箭光到了另一头。",
@@ -444,6 +508,54 @@ window.HEROES = [
       "skip": "pursuit",
       "rest": "tether",
       "finale": "basso"
+    },
+    "reel": {
+      "name": "越肩视角 · 四技连播",
+      "src": "field.mp4",
+      "poster": "practice.jpg",
+      "fieldView": true,
+      "chapters": [
+        0,
+        6,
+        13,
+        20
+      ],
+      "captions": [
+        [
+          0.23,
+          3.42,
+          1
+        ],
+        [
+          6.81,
+          9.18,
+          2
+        ],
+        [
+          14.09,
+          17.71,
+          3
+        ],
+        [
+          21.97,
+          24.29,
+          4
+        ]
+      ],
+      "files": [
+        {
+          "name": "高清 1080p",
+          "src": "field.mp4",
+          "size": "30.1 MB",
+          "format": "H.264"
+        },
+        {
+          "name": "超清 4K",
+          "src": "field-4k.mp4",
+          "size": "89.3 MB",
+          "format": "HEVC"
+        }
+      ]
     }
   }
 ];
