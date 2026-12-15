@@ -1,11 +1,11 @@
 'use strict';
 const heroes=window.HEROES, $=s=>document.querySelector(s), el=t=>document.createElement(t);
 const player=$('#film'),viewer=$('#view'),download=$('#download'),main=$('main');
-const path=file=>folder+file;
+const path=file=>folder+file+(hero?.revisions?.[file]?'?v='+encodeURIComponent(hero.revisions[file]):'');
 const glyph=(id)=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const choose=(collection,i)=>Array.from(collection.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
 let hero,folder,version,reader,readyFile,clip,mode,skill=-1,voice=-1,request=0,muted=true,pausedByUser=false,hasStarted=false,resume=false;
-let angle='field', halfSpeed=false;
+let angle=null, halfSpeed=false;
 const icon=(id,name)=>$(id+' use').setAttribute('href','#'+name);
 function setSound(off){
  muted=off; player.muted=muted;
@@ -33,7 +33,8 @@ function start(){
 function cue(item,loop=true){
  request++;clip=item;
  const fieldView=!!item.fieldView;
- main.classList.toggle('field-view',fieldView);
+ main.classList.toggle('field-view',fieldView||!!item.fullFrame);
+ main.classList.toggle('duet-view',!!item.fullFrame);
  $('#speed').hidden=!hero.reel||mode!==0||skill<0;
  const label=item.name||hero.skills[skill]?.name||'英雄演出';
  player.setAttribute('aria-label',hero.name+' · '+label+(fieldView&&!item.chapters?' · 越肩视角':''));
@@ -65,7 +66,7 @@ function subtitle(){
  const sentence=clip?.captions?.find(([from,to])=>t>=from&&t<to);
  const cap=$('#caption');
  if(sentence){
-  const q=hero.lines[sentence[2]].quote;
+  const q=typeof sentence[2]==='string'?sentence[2]:hero.lines[sentence[2]].quote;
   if(cap.textContent!==q)cap.textContent=q;
  }
  cap.hidden=!sentence;
@@ -77,6 +78,12 @@ function framing(){
  if(!clip)return;
  if(clip.fieldView)return;
  const t=player.currentTime;
+ if(clip.fullFrame){
+  // Keep the entire flight in frame, easing in only for the standing poses.
+  const u=Math.min(1,Math.max(0,(3.45-t)/2.55,(t-7.6)/1.95));
+  player.style.setProperty('--duet-scale',String(1+0.38*u*u*(3-2*u)));
+  return;
+ }
  const at=clip.zoomAt===undefined?-1:t+clip.zoomAt;
  const u=Math.min(1,Math.max(0,Math.min((at-2.6)/1.25,(12.9-at)/1.4)));
  const pull=u*u*(3-2*u);
@@ -147,10 +154,14 @@ function tab(n){
  ['#moves','#profile','#lines','#stills','#rearPanel'].forEach((sel,i)=>$(sel).hidden=i!==n);
  $('#content').scrollTop=0;
 }
+function viewingField(s){
+ return s?.field && (angle||s.defaultView||'field')==='field';
+}
 function describeSkill(i){
  skill=i;
  const s=hero.skills[i];choose($('#skills'),i);
- const shot=angle==='field'&&s?.field;
+ const shot=viewingField(s)&&s.field;
+ $('#closeup').textContent=s?.fullFrame?'完整演出':'技能特写';
  $('h2').textContent=s?.name||hero.showTitle||'英雄登场';
  $('#kind').textContent=s?.kind||hero.showKind||'全身展示';
  $('#desc').textContent=shot?.desc||s?.desc||hero.summary;
@@ -158,20 +169,22 @@ function describeSkill(i){
  $('#artBtn').lastChild.textContent=shot?'画面':hero.stillLabel||'原画';
  $('#artBtn').setAttribute('aria-label',shot?'越肩画面':hero.stillLabel||'技能原画');
  $('#scenes').hidden=!!s||!hero.scenes?.length;
- main.dataset.action=s?.src.split('.')[0]||'show';
+ main.dataset.action=s?.id||s?.src.split('.')[0]||'show';
 }
 function playSkill(i,all=false){
+ if(all)angle='field';
  if(vertical.matches&&scrollY>65)window.scrollTo({top:0,behavior:'smooth'});
  tab(0);voice=-1;
  describeSkill(i);
  const s=hero.skills[i];
- const field=s?.field&&angle==='field';
+ const field=viewingField(s);
  const item=all?hero.reel:field?s.field:s;
  $('#angles').hidden=!hero.reel;
  $('#field').hidden=$('#closeup').hidden=!s?.field;
  choose($('#angles'),all?2:!s?-1:field?0:1);
  if(s&&(hero.rear||hero.deepLinks)){
-  const slug=all?'reel':main.dataset.action+(s.field&&!field?'/show':'');
+  const suffix=!s.field?'':!field?'/show':s.defaultView==='show'?'/field':'';
+  const slug=all?'reel':main.dataset.action+suffix;
   history.replaceState(null,'','#'+hero.id+'/'+slug);
  }
  const lite=window.innerWidth<=700||navigator.connection?.saveData;
@@ -180,7 +193,7 @@ function playSkill(i,all=false){
 }
 $('#field').onclick=()=>{angle='field';playSkill(skill)};
 $('#closeup').onclick=()=>{angle='show';playSkill(skill)};
-$('#reel').onclick=()=>{angle='field';playSkill(0,true)};
+$('#reel').onclick=()=>playSkill(0,true);
 function playLine(i,fromLink=false){
  tab(2);voice=i;
  if(!fromLink){setSound(false);hasStarted=true}
@@ -191,7 +204,7 @@ function playLine(i,fromLink=false){
  const parent=$('#lines');
  if(row.getBoundingClientRect().bottom>parent.getBoundingClientRect().bottom || row.getBoundingClientRect().top<parent.getBoundingClientRect().top)
   parent.scrollTop+=row.getBoundingClientRect().top-parent.getBoundingClientRect().top;
- cue({framing:hero.framing,...line,captions:[[.1,99,i]]},false);
+ cue({framing:hero.framing,...line,captions:line.captions||[[.1,99,i]]},false);
  if(vertical.matches && scrollY>75)window.scrollTo({top:0,behavior:'smooth'});
 }
 $('#overview').onclick=()=>playSkill(-1);
@@ -217,7 +230,7 @@ function drawStills(target,items=[]){
 }
 function display(){
  const [id,view,perspective]=location.hash.slice(1).split('/');
- angle=perspective==='show'?'show':'field';halfSpeed=false;
+ angle=['show','field'].includes(perspective)?perspective:null;halfSpeed=false;
  hero=heroes.find(h=>h.id===id)||heroes[0];
  folder='./'+hero.id+'/';
  main.dataset.hero=hero.id;
@@ -270,10 +283,11 @@ function display(){
   b.onclick=()=>playLine(i);lines.append(b);
  });
  const page=hero.redirects?.[view]||view;
+ const target=hero.skills.findIndex(s=>(s.id||s.src.split('.')[0])===page);
  if(hero.reel&&page==='reel')return playSkill(0,true);
  if(hero.rear && page==='rear')return $('#rear').click();
  if((hero.rear||hero.deepLinks) && view==='voices')return playLine(0,true);
- playSkill(hero.skills.findIndex(s=>s.src.split('.')[0]===page));
+ playSkill(target);
  if((hero.rear||hero.deepLinks) && view==='art')tab(3);
  if((hero.rear||hero.deepLinks) && view==='bio')tab(1);
 }
@@ -348,7 +362,7 @@ $('#save').onclick=()=>{
  if(mode===4)current=hero.rear;
  if(mode===2)current=hero.lines[voice];
  if(mode===0&&skill>=0)current=clip.fieldView?clip:hero.skills[skill];
- const collection=current?.fieldView?hero.reel:hero;
+ const collection=current?.files?current:current?.fieldView?hero.reel:hero;
  choices=collection.files.slice();
  const single=current&&!current.files;
  if(single){

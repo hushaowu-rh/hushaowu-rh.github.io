@@ -227,8 +227,12 @@ window.HEROES = [
         "src": "tether.jpg"
       },
       {
-        "name": "魔临",
+        "name": "魔临 · 共弓",
         "src": "basso.jpg"
+      },
+      {
+        "name": "魔临 · 离弦",
+        "src": "release.jpg"
       }
     ],
     "skills": [
@@ -349,40 +353,61 @@ window.HEROES = [
       {
         "name": "魔临",
         "kind": "终极技能",
-        "desc": "菲利克斯射出绯红一箭。巴索从弓中现身，沿箭迹冲过整条通道，击退沿途的对手。",
+        "desc": "弓上的红光凝成巴索。两人一同拉满弓，弦响时，巴索化作那一箭。",
         "icon": "<path d=\"M6 6Q7 22 19 22L27 15L35 22Q47 22 48 6Q51 25 41 30L39 38L27 49L15 38L13 30Q3 25 6 6ZM17 28L24 31M37 28L30 31M24 37L27 41L30 37\"/>",
         "art": "basso.jpg",
         "src": "basso.mp4",
-        "size": "9.0 MB",
-        "poster": "hero.jpg",
-        "framing": {
-          "focus": 48,
-          "height": 0.604,
-          "shift": 0.29
-        },
+        "size": "11.0 MB",
+        "poster": "lake.jpg",
         "captions": [
           [
-            3.07,
-            5.29,
-            4
+            0.78,
+            1.68,
+            "巴索。"
+          ],
+          [
+            2.16,
+            3.43,
+            "我在。"
           ]
         ],
         "field": {
           "src": "basso-field.mp4",
-          "size": "9.8 MB",
+          "size": "10.0 MB",
           "name": "魔临",
           "poster": "practice.jpg",
           "art": "gate.jpg",
-          "desc": "巴索从弓中现身，沿箭迹冲过长廊，将途中的目标击退。",
+          "desc": "弓徽亮起，巴索从菲利克斯肩后现身。两人合力射出一箭，击退沿途的目标。",
           "fieldView": true,
           "captions": [
             [
-              1.97,
-              4.29,
-              4
+              0.78,
+              1.68,
+              "巴索。"
+            ],
+            [
+              2.16,
+              3.43,
+              "我在。"
             ]
           ]
-        }
+        },
+        "fullFrame": true,
+        "defaultView": "show",
+        "files": [
+          {
+            "name": "高清 1080p",
+            "src": "basso.mp4",
+            "size": "11.0 MB",
+            "format": "H.264"
+          },
+          {
+            "name": "超清 4K",
+            "src": "basso-4k.mp4",
+            "size": "55.7 MB",
+            "format": "HEVC"
+          }
+        ]
       }
     ],
     "lines": [
@@ -436,15 +461,28 @@ window.HEROES = [
       },
       {
         "name": "魔临",
-        "quote": "巴索，出来吧！",
-        "src": "archer4.mp4",
-        "size": "0.6 MB",
-        "poster": "face.jpg",
+        "quote": "巴索。　我在。",
+        "src": "answer.mp4",
+        "size": "3.7 MB",
+        "poster": "lake.jpg",
         "framing": {
           "height": 1.05,
           "focus": 50,
           "shift": 0.27
-        }
+        },
+        "fullFrame": true,
+        "captions": [
+          [
+            0.78,
+            1.68,
+            "巴索。"
+          ],
+          [
+            2.16,
+            3.43,
+            "我在。"
+          ]
+        ]
       },
       {
         "name": "搭档",
@@ -537,25 +575,39 @@ window.HEROES = [
           3
         ],
         [
-          21.97,
-          24.29,
-          4
+          20.78,
+          21.68,
+          "巴索。"
+        ],
+        [
+          22.16,
+          23.43,
+          "我在。"
         ]
       ],
       "files": [
         {
           "name": "高清 1080p",
           "src": "field.mp4",
-          "size": "30.1 MB",
+          "size": "30.4 MB",
           "format": "H.264"
         },
         {
           "name": "超清 4K",
           "src": "field-4k.mp4",
-          "size": "89.3 MB",
+          "size": "88.5 MB",
           "format": "HEVC"
         }
       ]
+    },
+    "revisions": {
+      "basso.mp4": "duo2",
+      "basso-field.mp4": "duo2",
+      "basso.jpg": "duo2",
+      "gate.jpg": "duo2",
+      "field.mp4": "duo2",
+      "field-4k.mp4": "duo2",
+      "skills.mp4": "duo2"
     }
   }
 ];

@@ -327,3 +327,17 @@ main.field-view:not(.clean) #film{object-fit:contain;object-position:center;mask
  main.field-view:not(.clean) #film{width:min(64vw,calc((100svh - 100px)*16/9));left:67%}
  main.field-view:not(.clean) #caption{left:67%;bottom:15%;font-size:13px}
 }
+
+@media(max-aspect-ratio:11/10){
+ main.duet-view.field-view:not(.clean){--frame:calc(77.625vw + 116px)}
+ main.duet-view.field-view:not(.clean) #film{
+  top:calc(8px + (1.38 - var(--duet-scale,1))*28.125vw);
+  height:calc(56.25vw * var(--duet-scale,1));
+  object-fit:cover;object-position:47% center;
+  transition:top .26s linear,height .26s linear
+ }
+ main.duet-view.field-view:not(.clean) #caption{bottom:82px}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:11/10){
+ main.duet-view.field-view:not(.clean) #film{--duet-scale:1!important;transition:none}
+}
