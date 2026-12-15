@@ -87,13 +87,13 @@ window.HEROES.push({
       ]
     },
     {
-      "name": "银羽",
+      "name": "银羽连刺",
       "kind": "普攻",
-      "desc": "银羽接连挥出两道羽光。红缨掠过肩头，第二道羽光紧随而至。",
+      "desc": "银光上扬，金弧掠地。第三拍，银羽随白马向前一跃，羽光破风而出。",
       "icon": "<path d=\"M9 45L41 13M17 37C11 20 35 11 45 9Q44 19 37 25L31 26L35 28Q27 37 17 37M16 16L10 22M37 36L27 44\"/>",
-      "src": "plume.mp4",
-      "art": "plume.jpg",
-      "size": "2.2 MB",
+      "src": "plume-feather.mp4",
+      "art": "plume-feather.jpg",
+      "size": "4.7 MB",
       "framing": {
         "height": 0.5625,
         "shift": 0.24,
@@ -101,11 +101,13 @@ window.HEROES.push({
       },
       "captions": [
         [
-          0.64,
-          2.07,
+          0.25,
+          1.66,
           2
         ]
-      ]
+      ],
+      "id": "plume",
+      "mobile": "plume-feather-mini.mp4"
     },
     {
       "name": "飞跃",
@@ -129,13 +131,13 @@ window.HEROES.push({
       ]
     },
     {
-      "name": "回马",
-      "kind": "折返",
-      "desc": "白马急停折返，银羽顺势回身，扫出一道半月弧光。",
+      "name": "回马枪",
+      "kind": "回身",
+      "desc": "白马继续向前，银羽回身一刺。红缨划过的金弧在身后散作飞羽。",
       "icon": "<path d=\"M8 24Q11 9 31 10C53 11 52 33 33 35H14L22 43 5 33l17-10-7 8h14c16 0 17-14 0-15Q17 15 8 24M27 42h9\"/>",
-      "src": "pivot.mp4",
-      "art": "pivot.jpg",
-      "size": "2.6 MB",
+      "src": "pivot-feather.mp4",
+      "art": "pivot-feather.jpg",
+      "size": "5.1 MB",
       "framing": {
         "height": 0.5625,
         "shift": 0.24,
@@ -143,11 +145,13 @@ window.HEROES.push({
       },
       "captions": [
         [
-          1.4100000000000001,
-          2.79,
+          0.72,
+          2.17,
           4
         ]
-      ]
+      ],
+      "id": "pivot",
+      "mobile": "pivot-feather-mini.mp4"
     },
     {
       "name": "冲锋",
@@ -197,7 +201,7 @@ window.HEROES.push({
       }
     },
     {
-      "name": "银羽",
+      "name": "银羽连刺",
       "src": "line2.mp4",
       "quote": "看这片羽毛！",
       "size": "0.5 MB",
@@ -219,7 +223,7 @@ window.HEROES.push({
       }
     },
     {
-      "name": "回马",
+      "name": "回马枪",
       "src": "line4.mp4",
       "quote": "谁说我要走了？",
       "size": "0.4 MB",
