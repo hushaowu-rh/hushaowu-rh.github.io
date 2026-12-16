@@ -210,7 +210,7 @@ function playLine(i,fromLink=false){
 }
 $('#overview').onclick=()=>playSkill(-1);
 $('#bio').onclick=()=>{if(mode!==0||skill!==-1)playSkill(-1);tab(1)};
-$('#voices').onclick=()=>playLine(voice<0?0:voice);
+$('#voices').onclick=()=>playLine(voice<0?(hero.skills[skill]?.voiceIndex??0):voice);
 $('#artwork').onclick=()=>{if(mode!==0||skill!==-1)playSkill(-1);tab(3)};
 $('#rear').onclick=()=>{
  if(!hero.rear)return;
@@ -266,6 +266,12 @@ function display(){
  if(hero.lines.length){
   const listen=el('button');listen.innerHTML=glyph('wave');listen.append(hero.listen||'听她说');listen.onclick=()=>playLine(hero.lines.length-1);profile.append(listen);
  }
+ if(hero.passive){
+  const note=el('aside'),title=el('strong'),copy=el('p');
+  title.textContent='被动 · '+hero.passive.name;
+  copy.textContent=hero.passive.desc;
+  note.append(title,copy);profile.append(note);
+ }
  hero.skills.forEach((s,i)=>{
   const b=el('button');
   b.setAttribute('aria-label',s.name);
@@ -298,7 +304,7 @@ $('#roster').onclick=()=>{
  $('#cards').replaceChildren();
  heroes.forEach(h=>{
   const b=el('button'),img=el('img'),tag=el('span');
-  img.src='./'+h.id+'/'+h.face;img.alt='';tag.textContent=h===hero?'当前英雄':h.roman;
+  img.src='./'+h.id+'/'+h.face+(h.revisions?.[h.face]?'?v='+encodeURIComponent(h.revisions[h.face]):'');img.alt='';tag.textContent=h===hero?'当前英雄':h.roman;
   b.append(img,h.name,tag);
   b.onclick=()=>{$('#list').close();if(h!==hero)location.hash=h.id};
   $('#cards').append(b);

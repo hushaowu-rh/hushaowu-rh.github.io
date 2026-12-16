@@ -395,3 +395,28 @@ main[data-hero=polar] #scenes{margin-top:12px}
 }
 
 main[data-hero=rowan] #stills img[src$="portrait.jpg"]{object-fit:contain;background:#191d38}
+main[data-hero=rowan] #profile aside{margin:1.2em 0 .45em;border-left:2px solid #e3c78880;padding-left:1em}
+main[data-hero=rowan] #profile aside strong{color:var(--gold);letter-spacing:.13em;font-weight:500}
+main[data-hero=rowan] #profile aside p{margin-top:.35em;font-size:.94em}
+main[data-hero=rowan] #skills{gap:5px;padding:4px 0}
+main[data-hero=rowan] #skills button{letter-spacing:.06em;white-space:nowrap;font-size:clamp(13px,1.05vw,17px)}
+main[data-hero=rowan] #skills button>div{width:min(5.1vw,8svh,74px)}
+main[data-hero=rowan] #skills button:nth-child(1)>div{background:linear-gradient(150deg,#436560,#152c44)}
+main[data-hero=rowan] #skills button:nth-child(2)>div{background:linear-gradient(150deg,#795978,#292945)}
+main[data-hero=rowan] #skills button:nth-child(3)>div{background:linear-gradient(150deg,#554888,#1c2249)}
+main[data-hero=rowan] #skills button:last-child>div{background:linear-gradient(150deg,#8e7497,#2c2854);color:var(--gold)}
+main[data-hero=rowan] #angles{margin-top:12px;padding:0}
+main[data-hero=rowan] .detail{margin-top:12px}
+main[data-hero=rowan] #lines button{gap:9px;text-wrap:pretty}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=rowan] #skills button>div{width:clamp(48px,14vw,72px)}
+ main[data-hero=rowan] #skills button{font-size:14px;gap:6px}
+ main[data-hero=rowan] #lines button{font-size:clamp(14px,4.1vw,17px)}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero=rowan] #skills button>div{width:min(5vw,10svh)}
+ main[data-hero=rowan] #skills button{font-size:12px}
+ main[data-hero=rowan] #angles{margin-top:4px}
+ main[data-hero=rowan] #angles button{min-height:28px;font-size:12px}
+ main[data-hero=rowan] .detail{margin-top:4px}
+}
