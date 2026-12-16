@@ -370,3 +370,26 @@ main:is([data-hero=polar],[data-hero=qinghe]) #scenes button{letter-spacing:.04e
  main:is([data-hero=polar],[data-hero=qinghe]) #scenes button{font-size:11px;letter-spacing:0}
  main:is([data-hero=polar],[data-hero=qinghe]) #content{max-height:51svh}
 }
+
+/* Keep all five actions in reach alongside Polar's widescreen player. */
+main[data-hero=polar] #skills{gap:4px;padding:5px 0 0}
+main[data-hero=polar] #skills button{letter-spacing:.04em;font-size:clamp(13px,1vw,16px)}
+main[data-hero=polar] #skills button>div{width:min(4.6vw,7.6svh,70px)}
+main[data-hero=polar] #angles{margin-top:12px;padding:0}
+main[data-hero=polar] #angles button{min-height:36px;font-size:14px;gap:6px}
+main[data-hero=polar] #angles #reel:not([aria-pressed=true]){background:none;box-shadow:none;color:var(--pale)}
+main[data-hero=polar] .detail{margin-top:14px}
+main[data-hero=polar] #scenes{margin-top:12px}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=polar] #skills button>div{width:clamp(46px,14vw,72px)}
+ main[data-hero=polar] #angles button{min-height:42px}
+ main[data-hero=polar] nav{margin-bottom:10px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero=polar] #skills button>div{width:min(5vw,10svh)}
+ main[data-hero=polar] #skills button{font-size:12px}
+ main[data-hero=polar] #angles{margin-top:6px}
+ main[data-hero=polar] #angles button{min-height:30px;font-size:12px}
+ main[data-hero=polar] .detail{margin-top:6px}
+ main[data-hero=polar] .skillTitle{gap:6px}
+}

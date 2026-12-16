@@ -56,7 +56,7 @@ $('#speed').onclick=()=>{halfSpeed=!halfSpeed;setRate()};
 function subtitle(){
  const t=player.currentTime;
  if(clip?.chapters){
-  const i=Math.max(0,clip.chapters.filter(at=>at<=t).length-1);
+  const i=(clip.firstSkill??0)+Math.max(0,clip.chapters.filter(at=>at<=t).length-1);
   if(i!==skill)describeSkill(i);
  }
  if(clip?.scenes){
@@ -168,11 +168,11 @@ function describeSkill(i){
  $('#artBtn').hidden=!s;
  $('#artBtn').lastChild.textContent=shot?'画面':hero.stillLabel||'原画';
  $('#artBtn').setAttribute('aria-label',shot?'越肩画面':hero.stillLabel||'技能原画');
- $('#scenes').hidden=!!s||!hero.scenes?.length;
+ $('#scenes').hidden=!(s?s.scenes:hero.scenes)?.length;
  main.dataset.action=s?.id||s?.src.split('.')[0]||'show';
 }
 function playSkill(i,all=false){
- if(all)angle='field';
+ if(all){i=hero.reel.firstSkill??0;angle='field'}
  if(vertical.matches&&scrollY>65)window.scrollTo({top:0,behavior:'smooth'});
  tab(0);voice=-1;
  describeSkill(i);
@@ -180,6 +180,7 @@ function playSkill(i,all=false){
  const field=viewingField(s);
  const item=all?hero.reel:field?s.field:s;
  $('#angles').hidden=!hero.reel;
+ $('#reel').lastChild.textContent=hero.reel?.label||'四技连播';
  $('#field').hidden=$('#closeup').hidden=!s?.field;
  choose($('#angles'),all?2:!s?-1:field?0:1);
  if(s&&(hero.rear||hero.deepLinks)){
@@ -271,7 +272,7 @@ function display(){
   b.innerHTML='<div><svg aria-hidden="true" viewBox="0 0 54 54">'+s.icon+'</svg></div>';
   b.append(s.name);
   b.onclick=()=>{
-   if(mode===0&&clip?.chapters){
+   if(mode===0&&clip?.chapters&&clip.fieldView){
     player.currentTime=clip.chapters[i];describeSkill(i);start();
    }else playSkill(i);
   };
@@ -327,7 +328,7 @@ function clearFile(){
 let choices=[];
 function select(i){
  clearFile();version=choices[i];choose($('#choices'),i);
- direct.href=path(version.src);direct.download=version.src;
+ direct.href=path(version.src);direct.download=version.src.split('/').pop();
  direct.textContent='下载 MP4 · '+version.size;
  const file=new File(['test'],'video.mp4',{type:'video/mp4'});
  if(!navigator.share||!navigator.canShare?.({files:[file]})){hint.textContent=fallback;return}
@@ -345,7 +346,7 @@ function select(i){
  req.onload=()=>{
   if(reader!==req)return;
   if(req.status!==200||!req.response.size||/text/.test(req.response.type))return fail();
-  readyFile=new File([req.response],version.src,{type:'video/mp4'});
+  readyFile=new File([req.response],direct.download,{type:'video/mp4'});
   if(!navigator.canShare({files:[readyFile]}))return fail();
   meter.hidden=true;share.textContent='打开分享菜单';share.disabled=false;
  };
@@ -361,7 +362,7 @@ $('#save').onclick=()=>{
  let current=null;
  if(mode===4)current=hero.rear;
  if(mode===2)current=hero.lines[voice];
- if(mode===0&&skill>=0)current=clip.fieldView?clip:hero.skills[skill];
+ if(mode===0&&skill>=0)current=(clip.fieldView||clip.chapters)?clip:hero.skills[skill];
  const collection=current?.files?current:current?.fieldView?hero.reel:hero;
  choices=collection.files.slice();
  const single=current&&!current.files;
