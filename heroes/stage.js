@@ -33,9 +33,9 @@ function start(){
 function cue(item,loop=true){
  request++;clip=item;
  const fieldView=!!item.fieldView;
- main.classList.toggle('field-view',fieldView||!!item.fullFrame);
+ main.classList.toggle('field-view',fieldView||!!item.fullFrame||!!hero.wide);
  main.classList.toggle('duet-view',!!item.fullFrame);
- $('#speed').hidden=!hero.reel||mode!==0||skill<0;
+ $('#speed').hidden=mode!==0||!(hero.slowReplay||(hero.reel&&skill>=0));
  const label=item.name||hero.skills[skill]?.name||'英雄演出';
  player.setAttribute('aria-label',hero.name+' · '+label+(fieldView&&!item.chapters?' · 越肩视角':''));
  player.loop=loop;player.muted=muted;
@@ -76,7 +76,7 @@ function subtitle(){
 const vertical=matchMedia('(max-aspect-ratio:11/10)');
 function framing(){
  if(!clip)return;
- if(clip.fieldView)return;
+ if(clip.fieldView||hero.wide)return;
  const t=player.currentTime;
  if(clip.fullFrame){
   // Keep the entire flight in frame, easing in only for the standing poses.
@@ -125,7 +125,7 @@ $('#replay').onclick=()=>{player.currentTime=0;start()};
 $('#sound').onclick=()=>{
  setSound(!muted);
  if(!muted){
-  if((!hasStarted&&!clip.chapters)||player.ended)player.currentTime=0;
+  if((!hasStarted&&!clip.chapters&&!hero.keepPosition)||player.ended)player.currentTime=0;
   hasStarted=true;start();
  }
 };
