@@ -159,7 +159,7 @@ function viewingField(s){
 }
 function describeSkill(i){
  skill=i;
- const s=hero.skills[i];choose($('#skills'),i);
+ const s=hero.skills[i];choose($('#skills'),i<0?(hero.overviewSkill??i):i);
  const shot=viewingField(s)&&s.field;
  $('#closeup').textContent=s?.fullFrame?'完整演出':'技能特写';
  $('h2').textContent=s?.name||hero.showTitle||'英雄登场';
@@ -274,9 +274,9 @@ function display(){
  }
  hero.skills.forEach((s,i)=>{
   const b=el('button');
-  b.setAttribute('aria-label',s.name);
+  b.setAttribute('aria-label',s.label||s.name);
   b.innerHTML='<div><svg aria-hidden="true" viewBox="0 0 54 54">'+s.icon+'</svg></div>';
-  b.append(s.name);
+  b.append(s.label||s.name);
   b.onclick=()=>{
    if(mode===0&&clip?.chapters&&clip.fieldView){
     player.currentTime=clip.chapters[i];describeSkill(i);start();
