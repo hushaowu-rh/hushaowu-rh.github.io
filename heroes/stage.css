@@ -342,33 +342,33 @@ main.field-view:not(.clean) #film{object-fit:contain;object-position:center;mask
  main.duet-view.field-view:not(.clean) #film{--duet-scale:1!important;transition:none}
 }
 
-/* Polar needs both edges of the stage visible during the pull. */
-main:is([data-hero=polar],[data-hero=qinghe]) nav{justify-content:space-between;gap:6px}
-main:is([data-hero=polar],[data-hero=qinghe]) nav button{letter-spacing:.08em}
-main:is([data-hero=polar],[data-hero=qinghe]) #scenes img{border-radius:8px}
-main:is([data-hero=polar],[data-hero=qinghe]) #scenes button{letter-spacing:.04em}
+/* Preserve both edges of full-stage hero animations. */
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav{justify-content:space-between;gap:6px}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav button{letter-spacing:.08em}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #scenes img{border-radius:8px}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #scenes button{letter-spacing:.04em}
 @media(min-aspect-ratio:1101/1000){
- main:is([data-hero=polar],[data-hero=qinghe]) .panel{top:14svh}
- main:is([data-hero=polar],[data-hero=qinghe]) nav{margin:2svh 0}
- main:is([data-hero=polar],[data-hero=qinghe]) #content{max-height:48svh;overflow:auto;scrollbar-width:thin}
- main:is([data-hero=polar],[data-hero=qinghe]) #profile h2{font-size:clamp(16px,1.52vw,25px)}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) .panel{top:14svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav{margin:2svh 0}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #content{max-height:48svh;overflow:auto;scrollbar-width:thin}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #profile h2{font-size:clamp(16px,1.52vw,25px)}
 }
 @media(max-aspect-ratio:11/10){
- main:is([data-hero=polar],[data-hero=qinghe]).field-view:not(.clean){--frame:calc(56.25vw + 125px)}
- main:is([data-hero=polar],[data-hero=qinghe]).field-view:not(.clean) #caption{bottom:88px;font-size:14px;white-space:nowrap;padding:5px 16px}
- main:is([data-hero=polar],[data-hero=qinghe]) #transport{gap:6px}
- main:is([data-hero=polar],[data-hero=qinghe]) #transport button{width:35px;height:35px}
- main:is([data-hero=polar],[data-hero=qinghe]) #profile h2{font-size:18px}
- main:is([data-hero=polar],[data-hero=qinghe]) #lines{overflow:visible;max-height:none;mask-image:none}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]).field-view:not(.clean){--frame:calc(56.25vw + 125px)}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]).field-view:not(.clean) #caption{bottom:88px;font-size:14px;white-space:nowrap;padding:5px 16px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #transport{gap:6px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #transport button{width:35px;height:35px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #profile h2{font-size:18px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #lines{overflow:visible;max-height:none;mask-image:none}
 }
 @media(orientation:landscape) and (max-height:610px){
- main:is([data-hero=polar],[data-hero=qinghe]) .panel{top:15svh}
- main:is([data-hero=polar],[data-hero=qinghe]) nav{margin:4px 0 6px}
- main:is([data-hero=polar],[data-hero=qinghe]) nav svg{display:none}
- main:is([data-hero=polar],[data-hero=qinghe]) nav button{min-width:0;font-size:12px}
- main:is([data-hero=polar],[data-hero=qinghe]) #scenes{display:grid;margin-top:8px;gap:4px}
- main:is([data-hero=polar],[data-hero=qinghe]) #scenes button{font-size:11px;letter-spacing:0}
- main:is([data-hero=polar],[data-hero=qinghe]) #content{max-height:51svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) .panel{top:15svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav{margin:4px 0 6px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav svg{display:none}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) nav button{min-width:0;font-size:12px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #scenes{display:grid;margin-top:8px;gap:4px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #scenes button{font-size:11px;letter-spacing:0}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan]) #content{max-height:51svh}
 }
 
 /* Keep all five actions in reach alongside Polar's widescreen player. */
@@ -393,3 +393,5 @@ main[data-hero=polar] #scenes{margin-top:12px}
  main[data-hero=polar] .detail{margin-top:6px}
  main[data-hero=polar] .skillTitle{gap:6px}
 }
+
+main[data-hero=rowan] #stills img[src$="portrait.jpg"]{object-fit:contain;background:#191d38}
