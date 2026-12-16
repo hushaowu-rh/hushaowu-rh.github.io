@@ -141,7 +141,7 @@ document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]'))return;
  if(e.key==='Escape'&&main.classList.contains('clean'))clean(false);
  if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('#pauseBtn').click()}
- if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key>='1'&&Number(e.key)<=hero.skills.length)$('#skills').children[Number(e.key)-1]?.click();
+ if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key>='1'&&Number(e.key)<=$('#skills').children.length)$('#skills').children[Number(e.key)-1]?.click();
 });
 function tab(n){
  mode=n;
@@ -159,7 +159,7 @@ function viewingField(s){
 }
 function describeSkill(i){
  skill=i;
- const s=hero.skills[i];choose($('#skills'),i<0?(hero.overviewSkill??i):i);
+ const s=hero.skills[i];choose($('#skills'),i<0||s?.replay?(hero.overviewSkill??i):i);
  const shot=viewingField(s)&&s.field;
  $('#closeup').textContent=s?.fullFrame?'完整演出':'技能特写';
  $('h2').textContent=s?.name||hero.showTitle||'英雄登场';
@@ -182,7 +182,7 @@ function playSkill(i,all=false){
  $('#angles').hidden=!hero.reel;
  $('#reel').lastChild.textContent=hero.reel?.label||'四技连播';
  $('#field').hidden=$('#closeup').hidden=!s?.field;
- choose($('#angles'),all?2:!s?-1:field?0:1);
+ choose($('#angles'),all?2:s?.replay?3:!s?-1:field?0:1);
  if(s&&(hero.rear||hero.deepLinks)){
   const suffix=!s.field?'':!field?'/show':s.defaultView==='show'?'/field':'';
   const slug=all?'reel':main.dataset.action+suffix;
@@ -272,6 +272,7 @@ function display(){
   copy.textContent=hero.passive.desc;
   note.append(title,copy);profile.append(note);
  }
+ $('#angles .replay')?.remove();
  hero.skills.forEach((s,i)=>{
   const b=el('button');
   b.setAttribute('aria-label',s.label||s.name);
@@ -282,7 +283,11 @@ function display(){
     player.currentTime=clip.chapters[i];describeSkill(i);start();
    }else playSkill(i);
   };
-  skills.append(b);
+  if(s.replay){
+   b.className='replay';
+   b.replaceChildren(s.label||s.name);
+   $('#angles').append(b);
+  }else skills.append(b);
  });
  hero.lines.forEach((s,i)=>{
   const b=el('button'),label=el('small');label.textContent=s.name;

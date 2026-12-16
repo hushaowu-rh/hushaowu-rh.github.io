@@ -421,14 +421,16 @@ main[data-hero=rowan] #lines button{gap:9px;text-wrap:pretty}
  main[data-hero=rowan] .detail{margin-top:4px}
 }
 
-/* Adrien has two edits of the same performance. */
+/* Adrien: three sword skills plus the ultimate, with separate replays. */
 main[data-hero=adrien] h1{font-size:min(5.58vw,8.8svh,84px);white-space:nowrap}
-main[data-hero=adrien] #skills{gap:10px;padding:0;margin:0;max-width:none}
-main[data-hero=adrien] #skills button{flex:1;flex-direction:row;gap:.5em;min-height:46px;border-radius:10px;letter-spacing:.06em;font-size:clamp(13px,1.04vw,16px);border:1px solid #b6cfff45;background:#08183280}
-main[data-hero=adrien] #skills button>div{width:30px;background:none;border:none;transform:none;box-shadow:none}
-main[data-hero=adrien] #skills button>div:before,main[data-hero=adrien] #skills button>div:after{display:none}
-main[data-hero=adrien] #skills svg{width:98%;height:98%}
-main[data-hero=adrien] #skills button[aria-pressed=true]{border-color:#f2c7849c;color:var(--gold);background:linear-gradient(120deg,#6d203992,#301a3578)}
+main[data-hero=adrien] #skills{gap:5px;padding:5px 0 0;margin:0;max-width:none}
+main[data-hero=adrien] #skills button{gap:7px;letter-spacing:.05em;white-space:nowrap;font-size:clamp(13px,1vw,16px)}
+main[data-hero=adrien] #skills button>div{width:min(5.2vw,7.7svh,74px);background:linear-gradient(150deg,#334362,#111c33)}
+main[data-hero=adrien] #skills button:last-child>div{background:linear-gradient(150deg,#77304b,#281c35)}
+main[data-hero=adrien] #skills button[aria-pressed=true]>div{background:linear-gradient(130deg,#96324a,#321832);box-shadow:0 0 21px #ff495838,inset 0 0 12px #ffbe791f}
+main[data-hero=adrien] #angles{margin-top:13px}
+main[data-hero=adrien] #angles button{font-size:14px;min-height:37px}
+main[data-hero=adrien] #angles #reel:not([aria-pressed=true]){background:none;color:var(--pale);box-shadow:none}
 main[data-hero=adrien] #stills img[src$="portrait.jpg"]{object-position:center 15%}
 main[data-hero=adrien] .detail{margin-top:1.8svh}
 main[data-hero=adrien] #desc{margin-top:6px}
@@ -437,6 +439,8 @@ main[data-hero=adrien] #scenes{margin-top:14px}
  main[data-hero=adrien] h1{font-size:clamp(23px,7.1vw,48px);letter-spacing:.05em}
  main[data-hero=adrien] .eyebrow{font-size:10px;letter-spacing:.23em;gap:8px}
  main[data-hero=adrien] #skills button{font-size:14px}
+ main[data-hero=adrien] #skills button>div{width:clamp(49px,14vw,68px)}
+ main[data-hero=adrien] #angles button{min-height:41px}
  main[data-hero=adrien] nav{margin-bottom:14px}
  main[data-hero=adrien] #transport{gap:4px}
  main[data-hero=adrien] #transport button{height:clamp(30px,9vw,36px);width:clamp(30px,9vw,36px)}
@@ -445,6 +449,14 @@ main[data-hero=adrien] #scenes{margin-top:14px}
  main[data-hero=adrien] .detail{margin-top:5px}
  main[data-hero=adrien] #skills{gap:4px}
  main[data-hero=adrien] #skills button{font-size:12px;min-height:34px;gap:3px}
- main[data-hero=adrien] #skills button>div{width:21px}
+ main[data-hero=adrien] #skills button>div{width:min(5.1vw,10svh)}
+ main[data-hero=adrien] #angles{margin-top:6px}
+ main[data-hero=adrien] #angles button{font-size:12px;min-height:30px}
  main[data-hero=adrien] .skillTitle{gap:6px}
+}
+@media(min-aspect-ratio:1101/1000) and (min-height:611px){
+ main[data-hero=adrien] #content{max-height:54svh}
+ main[data-hero=adrien] #angles{margin-top:1.35svh}
+ main[data-hero=adrien] .detail{margin-top:1.1svh}
+ main[data-hero=adrien] #scenes{margin-top:1.25svh}
 }
