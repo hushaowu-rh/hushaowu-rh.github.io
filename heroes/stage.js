@@ -258,7 +258,10 @@ function display(){
   const b=el('button'),img=el('img');
   img.src=path(scene.thumb);img.alt='';
   b.append(img,scene.name);
-  b.onclick=()=>{player.currentTime=scene.at;start()};
+  b.onclick=()=>{
+   const offset=clip?.chapters?.[skill-(clip.firstSkill??0)]??0;
+   player.currentTime=offset+scene.at;start();
+  };
   scenes.append(b);
  }
  const h=el('h2');h.textContent=hero.tag;profile.append(h);

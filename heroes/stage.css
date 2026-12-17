@@ -462,3 +462,27 @@ main[data-hero=adrien] #scenes{margin-top:14px}
 }
 
 main[data-hero=kikyo] #stills img[src$="portrait.jpg"]{object-fit:contain;background:#2e253c}
+
+main[data-hero=kikyo] #skills{gap:6px;padding:5px 0 0}
+main[data-hero=kikyo] #skills button{font-size:clamp(13px,1vw,16px);letter-spacing:.08em}
+main[data-hero=kikyo] #skills button>div{width:min(4.7vw,7.7svh,72px);background:radial-gradient(ellipse at 66% 12%,#71488d,#1b2140)}
+main[data-hero=kikyo] #skills button:nth-child(2)>div{background:radial-gradient(ellipse at 66% 12%,#69547e,#11182e)}
+main[data-hero=kikyo] #skills button:nth-child(3)>div{background:radial-gradient(ellipse at 66% 12%,#824560,#241939)}
+main[data-hero=kikyo] #skills button:last-child>div{color:var(--gold)}
+main[data-hero=kikyo] #angles{margin:10px 0 0;padding:0}
+main[data-hero=kikyo] #angles button{min-height:35px;font-size:14px}
+main[data-hero=kikyo] .detail{margin-top:12px}
+main[data-hero=kikyo] #scenes{margin-top:10px}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=kikyo] #skills button>div{width:clamp(46px,13.5vw,68px)}
+ main[data-hero=kikyo] #skills button{font-size:14px}
+ main[data-hero=kikyo] #angles button{min-height:40px}
+ main[data-hero=kikyo] nav{margin-bottom:10px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero=kikyo] #skills button>div{width:min(5vw,10svh)}
+ main[data-hero=kikyo] #skills button{font-size:12px}
+ main[data-hero=kikyo] #angles{margin-top:4px}
+ main[data-hero=kikyo] #angles button{min-height:28px;font-size:12px}
+ main[data-hero=kikyo] .detail{margin-top:4px}
+}
