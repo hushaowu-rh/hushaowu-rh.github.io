@@ -502,3 +502,6 @@ main[data-hero=anan] #stills img[src$="story.png"]{object-fit:contain;background
  main[data-hero=anan] #angles button{min-height:28px}
  main[data-hero=anan] #angles,main[data-hero=anan] .detail,main[data-hero=anan] #scenes{margin-top:4px}
 }
+main[data-hero=tama] #stills img{object-fit:cover}
+main[data-hero=tama] #stills button:nth-child(-n+6) img{aspect-ratio:4/5;background:#142434;object-fit:contain}
+main[data-hero=tama] #stills button:nth-child(6) img{object-fit:cover;object-position:36% center}
