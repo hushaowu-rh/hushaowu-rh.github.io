@@ -516,3 +516,22 @@ main[data-hero=crescent] #stills button:nth-child(2) img{object-fit:cover}
 @media(min-aspect-ratio:1101/1000){
  main[data-hero=crescent].field-view:not(.clean) .shade{background:linear-gradient(90deg,#170f22f5,#25182aca 24%,transparent 34%),linear-gradient(0deg,#160d1ec2,transparent 12% 87%,#140e2088)}
 }
+
+.photos{display:inline-flex;align-items:center;gap:.5em;color:var(--gold);pointer-events:auto;white-space:nowrap}
+.utility .photos{height:44px;border-radius:22px;border:1px solid #f1cf8c80;padding:0 16px;background:#0c1c3880;backdrop-filter:blur(15px);font-size:14px}
+#list .photos{display:flex;gap:14px;padding:14px 12px 16px;font:600 18px var(--serif);letter-spacing:.1em}
+#list .photos svg:first-child{width:54px;height:26px}
+#list .photos svg:last-child{margin-left:auto;transform:rotate(-90deg);width:18px}
+@media(max-width:700px),(max-aspect-ratio:11/10){
+ .utility .photos{height:40px;padding:0 11px;font-size:13px}
+}
+@media(max-width:440px){
+ .utility #sound{width:40px;padding:0}
+ .utility #sound span{display:none}
+ .utility #sound svg,.utility #save svg{width:19px;height:19px}
+}
+@media(max-width:360px){
+ .utility .photos{padding:0 8px;gap:4px}
+ .utility .photos svg{width:16px}
+ header #roster{gap:4px;font-size:15px}
+}

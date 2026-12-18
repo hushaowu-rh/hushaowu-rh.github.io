@@ -3,6 +3,12 @@ const heroes=window.HEROES, $=s=>document.querySelector(s), el=t=>document.creat
 const player=$('#film'),viewer=$('#view'),download=$('#download'),main=$('main');
 const path=file=>folder+file+(hero?.revisions?.[file]?'?v='+encodeURIComponent(hero.revisions[file]):'');
 const glyph=(id)=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+// Keep the selected hero, skill or tab when coming back from the album.
+document.querySelectorAll('a.photos').forEach(link=>{
+ link.addEventListener('click',()=>{
+  link.href=location.hash?'./photos/?from='+encodeURIComponent(location.hash.slice(1)):'./photos/';
+ });
+});
 const choose=(collection,i)=>Array.from(collection.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
 let hero,folder,version,reader,readyFile,clip,mode,skill=-1,voice=-1,request=0,muted=true,pausedByUser=false,hasStarted=false,resume=false;
 let angle=null, halfSpeed=false;
