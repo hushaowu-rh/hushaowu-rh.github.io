@@ -567,3 +567,23 @@ main[data-hero=nico] #stills img[src$="portrait.jpg"]{object-position:50% 35%}
 @media(min-aspect-ratio:1101/1000){
  main[data-hero=nico].field-view:not(.clean) .shade{background:linear-gradient(90deg,#100f17f5,#27161dc9 24%,transparent 34%),linear-gradient(0deg,#150d14ce,transparent 12% 87%,#14172488)}
 }
+main[data-hero=nico] #skills{padding:5px 0 0;gap:4px}
+main[data-hero=nico] #skills button{font-size:clamp(13px,1vw,16px);gap:5px;letter-spacing:.04em;white-space:nowrap}
+main[data-hero=nico] #skills button>div{width:clamp(44px,4.6vw,65px);background:linear-gradient(145deg,#236063,#172134)}
+main[data-hero=nico] #skills button:nth-child(2)>div{background:linear-gradient(145deg,#a02c29,#381620)}
+main[data-hero=nico] #skills button:last-child>div{background:linear-gradient(145deg,#a26030,#381820);color:var(--gold)}
+main[data-hero=nico] .detail,main[data-hero=nico] #scenes{margin-top:12px}
+main[data-hero=nico] .skillTitle{gap:8px}
+main[data-hero=nico] #kind{padding-left:8px;letter-spacing:.03em}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=nico] #skills button>div{width:clamp(44px,13vw,60px)}
+ main[data-hero=nico] #skills button{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ main[data-hero=nico] #skills button{font-size:12px;gap:3px}
+ main[data-hero=nico] #skills button>div{width:min(5vw,9svh)}
+ main[data-hero=nico] .detail,main[data-hero=nico] #scenes{margin-top:4px}
+ main[data-hero=nico] #scenes img{display:none}
+ main[data-hero=nico] #scenes button{padding:4px;min-height:28px}
+ main[data-hero=nico] #desc{line-height:1.4}
+}
