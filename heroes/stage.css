@@ -343,32 +343,32 @@ main.field-view:not(.clean) #film{object-fit:contain;object-position:center;mask
 }
 
 /* Preserve both edges of full-stage hero animations. */
-main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav{justify-content:space-between;gap:6px}
-main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav button{letter-spacing:.08em}
-main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #scenes img{border-radius:8px}
-main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #scenes button{letter-spacing:.04em}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav{justify-content:space-between;gap:6px}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav button{letter-spacing:.08em}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes img{border-radius:8px}
+main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes button{letter-spacing:.04em}
 @media(min-aspect-ratio:1101/1000){
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) .panel{top:14svh}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav{margin:2svh 0}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #content{max-height:48svh;overflow:auto;scrollbar-width:thin}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #profile h2{font-size:clamp(16px,1.52vw,25px)}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) .panel{top:14svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav{margin:2svh 0}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #content{max-height:48svh;overflow:auto;scrollbar-width:thin}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #profile h2{font-size:clamp(16px,1.52vw,25px)}
 }
 @media(max-aspect-ratio:11/10){
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]).field-view:not(.clean){--frame:calc(56.25vw + 125px)}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]).field-view:not(.clean) #caption{bottom:88px;font-size:14px;white-space:nowrap;padding:5px 16px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #transport{gap:6px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #transport button{width:35px;height:35px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #profile h2{font-size:18px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #lines{overflow:visible;max-height:none;mask-image:none}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]).field-view:not(.clean){--frame:calc(56.25vw + 125px)}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]).field-view:not(.clean) #caption{bottom:88px;font-size:14px;white-space:nowrap;padding:5px 16px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #transport{gap:6px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #transport button{width:35px;height:35px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #profile h2{font-size:18px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #lines{overflow:visible;max-height:none;mask-image:none}
 }
 @media(orientation:landscape) and (max-height:610px){
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) .panel{top:15svh}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav{margin:4px 0 6px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav svg{display:none}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) nav button{min-width:0;font-size:12px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #scenes{display:grid;margin-top:8px;gap:4px}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #scenes button{font-size:11px;letter-spacing:0}
- main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo]) #content{max-height:51svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) .panel{top:15svh}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav{margin:4px 0 6px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav svg{display:none}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) nav button{min-width:0;font-size:12px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes{display:grid;margin-top:8px;gap:4px}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes button{font-size:11px;letter-spacing:0}
+ main:is([data-hero=polar],[data-hero=qinghe],[data-hero=rowan],[data-hero=adrien],[data-hero=kikyo],[data-hero=crescent],[data-hero=lotte],[data-hero=feiling],[data-hero=nico],[data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #content{max-height:51svh}
 }
 
 /* Keep all five actions in reach alongside Polar's widescreen player. */
@@ -590,24 +590,24 @@ main[data-hero=nico] #kind{padding-left:8px;letter-spacing:.03em}
 
 /* Six-scene showcases */
 main[data-hero=naran]{--gold:#ffda95;--pale:#ecf2ff;--line:#a8caff69}
-main:is([data-hero=naran],[data-hero=chiyo]) #stills img{object-fit:cover}
+main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #stills img{object-fit:cover}
 main:is([data-hero=naran],[data-hero=chiyo]) #stills button:nth-child(-n+2) img{aspect-ratio:4/5}
 main[data-hero=naran] #stills img[src$="gear.jpg"]{object-fit:contain;background:#b9a696}
-main:is([data-hero=naran],[data-hero=chiyo]) .detail{margin-top:0}
-main:is([data-hero=naran],[data-hero=chiyo]) #scenes{margin-top:14px;gap:12px 9px}
-main:is([data-hero=naran],[data-hero=chiyo]) #scenes button{gap:4px;font-size:13px}
+main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) .detail{margin-top:0}
+main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes{margin-top:14px;gap:12px 9px}
+main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes button{gap:4px;font-size:13px}
 @media(max-aspect-ratio:11/10){
  main[data-hero=naran] .mist{background:radial-gradient(ellipse at 88% 24%,#613139,transparent 50%),linear-gradient(160deg,#101b36,#142747 55%,#0a1424)}
 }
 @media(min-aspect-ratio:1101/1000){
- main:is([data-hero=naran],[data-hero=chiyo]) #content{max-height:51svh}
- main:is([data-hero=naran],[data-hero=chiyo]) #desc{line-height:1.6;margin-top:4px}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #content{max-height:51svh}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #desc{line-height:1.6;margin-top:4px}
 }
 @media(orientation:landscape) and (max-height:610px){
- main:is([data-hero=naran],[data-hero=chiyo]) #scenes img{display:none}
- main:is([data-hero=naran],[data-hero=chiyo]) #scenes{gap:4px;margin-top:6px}
- main:is([data-hero=naran],[data-hero=chiyo]) #scenes button{min-height:29px;border:1px solid var(--line);border-radius:5px;font-size:12px}
- main:is([data-hero=naran],[data-hero=chiyo]) #desc{font-size:12px;line-height:1.4}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes img{display:none}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes{gap:4px;margin-top:6px}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #scenes button{min-height:29px;border:1px solid var(--line);border-radius:5px;font-size:12px}
+ main:is([data-hero=naran],[data-hero=chiyo],[data-hero=tuantuan]) #desc{font-size:12px;line-height:1.4}
 }
 
 main[data-hero=chiyo]{--gold:#ffda9d;--pale:#f9e6e0;--line:#ee9b8b55}
@@ -617,4 +617,13 @@ main[data-hero=chiyo] #stills img[src$="bloom.jpg"]{object-position:50% 32%}
 }
 @media(min-aspect-ratio:1101/1000){
  main[data-hero=chiyo].field-view:not(.clean) .shade{background:linear-gradient(90deg,#0b101ef5,#251326cb 24%,transparent 34%),linear-gradient(0deg,#190f1ccc,transparent 12% 87%,#15112188)}
+}
+
+main[data-hero=tuantuan]{--gold:#ffde80;--pale:#edfaff;--line:#8ce5d566}
+main[data-hero=tuantuan] #stills img{aspect-ratio:16/9;object-fit:contain;background:#092637}
+@media(max-aspect-ratio:11/10){
+ main[data-hero=tuantuan] .mist{background:radial-gradient(ellipse at 86% 13%,#247a84,transparent 50%),linear-gradient(160deg,#0d2f49,#123d49 56%,#091c2d)}
+}
+@media(min-aspect-ratio:1101/1000){
+ main[data-hero=tuantuan].field-view:not(.clean) .shade{background:linear-gradient(90deg,#062131f7,#0b3447de 24%,transparent 34%),linear-gradient(0deg,#071f30ed,transparent 14% 84%,#081e30bb)}
 }
