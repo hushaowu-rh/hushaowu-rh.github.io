@@ -10,7 +10,7 @@
     ],
     wide:true, keepPosition:true, slowReplay:true, deepLinks:true,
     duration:'0:20.7', audio:'震天撼地 · 重击版', art:'hero.jpg', face:'face.jpg',
-    preview:'stage.mp4', mobile:'mobile.mp4', captions,
+    preview:'stage.mp4', hevcCodec:'hvc1.2.4.H150.90', mobile:'mobile.mp4', captions,
     showTitle:'震天撼地', showKind:'终极技能',
     summary:'无需锁定目标。娜仁收钩扣住盾环，向前盾击，借势抡起圆盾横扫四周，最后跃起砸地，击飞落点附近的敌人。',
     scenes:[

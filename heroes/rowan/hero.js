@@ -46,6 +46,7 @@ const skills=[
 ].map((s,i)=>{
  const f='skills/'+s.id,night=s.id==='night';
  return {...s,voiceIndex:i,name:lines[i].name,art:night?'open.jpg':f+'.jpg',poster:night?'hero.jpg':f+'.jpg',
+  play4k:night?undefined:f+'-stage-4k.mp4',hevcCodec:night?undefined:'hvc1.2.4.H150.90',
   src:night?'stage.mp4':f+'-stage.mp4',mobile:night?'mobile.mp4':f+'-mobile.mp4',
   files:night?nightFiles:[downloadFile(f+'.mp4','高清 1080p'),downloadFile(f+'-4k.mp4','超清 4K','HEVC'),downloadFile(f+'-stage.mp4','无界面 1080p'),downloadFile(f+'-mobile.mp4','无界面 720p')]};
 });

@@ -16,7 +16,7 @@ window.HEROES.push({
   duration: '0:14',
   art: 'hero.jpg',
   face: 'face.jpg',
-  preview: 'stage.mp4',
+  preview:'stage.mp4', play4k:'stage-4k.mp4', previewCodec:'hvc1.2.4.H150.90',
   mobile: 'mobile.mp4',
   showTitle: '鹤归',
   showKind: '终极技能',

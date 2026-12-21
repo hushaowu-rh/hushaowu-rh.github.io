@@ -36,6 +36,25 @@ function start(){
   $('#fallback').hidden=false;transport();
  });
 }
+// Only stage clips opt into UHD. A voice or isolated action must never load the full film.
+function stageSource(item){
+ const phone=navigator.userAgentData?.mobile||/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+  ||matchMedia('(hover: none) and (pointer: coarse)').matches;
+ if(phone||window.innerWidth<=700||navigator.connection?.saveData)
+  return {src:item.mobile||item.src};
+
+ const mainFilm=item.src===hero.preview;
+ const versions=item.files||(mainFilm?hero.files:[])||[];
+ // Some download editions have a title card or controls baked into the image.
+ const uhd=item.play4k||(mainFilm&&hero.play4k)
+  ||versions.find(f=>f.src.endsWith('-clean-4k.mp4'))?.src
+  ||versions.find(f=>/-4k(?:-|\.)/i.test(f.src))?.src;
+ if(!uhd)return {src:item.src};
+ const codec=item.hevcCodec||(mainFilm&&hero.previewCodec)||hero.hevcCodec||'hvc1.2.4.L150.90';
+ return player.canPlayType('video/mp4; codecs="'+codec+'"')
+  ? {src:uhd,fallbackSrc:item.src} : {src:item.src};
+}
 function cue(item,loop=true){
  request++;clip=item;
  const fieldView=!!item.fieldView;
@@ -121,7 +140,24 @@ player.addEventListener('seeked',framing);
 
 player.addEventListener('playing',()=>{$('#fallback').hidden=true;transport()});
 player.addEventListener('pause',transport);
-player.addEventListener('error',()=>{if(player.hasAttribute('src')){$('#fallback').hidden=false;$('#fallback').innerHTML=glyph('repeat')+'重试加载'}});
+player.addEventListener('error',()=>{
+ if(!player.error||!player.hasAttribute('src'))return;
+ if(clip?.fallbackSrc){
+  // Retry only this clip, once. Invalidate any pending play() from the failed source.
+  const at=player.currentTime;
+  request++;
+  clip.src=clip.fallbackSrc;
+  clip.fallbackSrc=null;
+  player.src=path(clip.src);
+  if(at>0)player.currentTime=at;
+  setRate();
+  if(pausedByUser||document.querySelector('dialog[open]'))player.pause();
+  else start();
+  return;
+ }
+ $('#fallback').hidden=false;
+ $('#fallback').innerHTML=glyph('repeat')+'重试加载';
+});
 player.addEventListener('ended',transport);
 $('#fallback').onclick=()=>{if(player.error)player.load();start()};
 $('#pauseBtn').onclick=()=>{
@@ -194,9 +230,9 @@ function playSkill(i,all=false){
   const slug=all?'reel':main.dataset.action+suffix;
   history.replaceState(null,'','#'+hero.id+'/'+slug);
  }
- const lite=window.innerWidth<=700||navigator.connection?.saveData;
- cue(item?{...item,src:lite&&item.mobile?item.mobile:item.src}:{src:lite&&hero.mobile?hero.mobile:hero.preview,captions:hero.captions,
-  framing:hero.framing,scenes:hero.scenes,zoomAt:hero.framing?undefined:0});
+ const stage=item||{src:hero.preview,mobile:hero.mobile,captions:hero.captions,
+  framing:hero.framing,scenes:hero.scenes,zoomAt:hero.framing?undefined:0};
+ cue({...stage,...stageSource(stage)});
 }
 $('#field').onclick=()=>{angle='field';playSkill(skill)};
 $('#closeup').onclick=()=>{angle='show';playSkill(skill)};

@@ -9,6 +9,7 @@ window.HEROES.push({
   "art": "hero.jpg",
   "face": "face.jpg",
   "preview": "ride3.mp4",
+  "hevcCodec": "hvc1.1.6.L150.90",
   "mobile": "ride3-mobile.mp4",
   "focus": "50%",
   "framing": {

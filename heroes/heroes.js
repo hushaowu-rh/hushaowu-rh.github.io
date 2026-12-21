@@ -3,6 +3,7 @@ window.HEROES = [
   {
     "id": "yuegu",
     "name": "月鼓",
+    "play4k": "debut-4k.mp4",
     "roman": "YUE GU",
     "line": "半月入怀，满月应声。",
     "duration": "0:14",

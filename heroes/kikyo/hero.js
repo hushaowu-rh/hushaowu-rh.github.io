@@ -92,7 +92,7 @@ const moves = [
 kikyo.skills=moves.map(({id,name,kind,desc,icon,captions},voiceIndex)=>{
   const f='skills/'+id;
   return {id,name,kind,desc,icon,captions,voiceIndex,poster:'hero.jpg',art:f+'.jpg',
-    src:f+'-stage.mp4',mobile:f+'-mobile.mp4',
+    src:f+'-stage.mp4',play4k:f+'-stage-4k.mp4',hevcCodec:'hvc1.2.4.H150.90',mobile:f+'-mobile.mp4',
     files:[file('高清 1080p',f+'.mp4'),file('超清 4K',f+'-4k.mp4','HEVC'),
            file('无界面 1080p',f+'-stage.mp4'),file('无界面 720p',f+'-mobile.mp4')]};
 });

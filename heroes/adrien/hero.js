@@ -85,7 +85,7 @@
       '那是他最喜欢的一部日本漫画里的角色。赛季一结束，他就会把餐桌腾出来，摊开纸样，亲手缝好去漫展穿的每一件衣服。如今，那只折耳兔挂在他的腰间。'
     ],
     wide:true, keepPosition:true, slowReplay:true, deepLinks:true,
-    art:'hero.jpg', face:'face.jpg', preview:'stage.mp4', mobile:'mobile.mp4',
+    art:'hero.jpg', face:'face.jpg', preview:'stage.mp4', play4k:'stage-4k.mp4', hevcCodec:'hvc1.2.4.H150.90', mobile:'mobile.mp4',
     duration:'0:11.5', showTitle:'零刻', showKind:'终极技能', summary, captions, scenes,
     files, lines, listen:'听他说', stillLabel:'大图', overviewSkill:moves.length, reel,
     skills:[
